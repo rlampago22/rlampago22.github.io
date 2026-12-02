@@ -9,6 +9,7 @@ export default {
   common: { skip: '跳到正文', brandHome: 'Marcus Querol，返回首页', email: '电子邮件', lattes: 'Lattes 简历', mySocials: '我的主页' },
   nav: { label: '主导航', about: '关于', projects: '项目', demo: '演示', lab: '实验室', videos: '视频', journey: '历程', interests: '兴趣', research: '研究', contact: '聊聊' },
   controls: { light: '切换为浅色主题', dark: '切换为深色主题', play: '开启动画', pause: '暂停动画', openMenu: '打开菜单', closeMenu: '关闭菜单' },
+  palette: { title: '命令', placeholder: '搜索板块、项目或操作…', empty: q => `没有找到“${q}”。`, keys: '↑ ↓ 选择 · Enter 打开 · Esc 关闭', groups: { go: '前往', projects: '项目', actions: '操作', links: '主页' }, start: '首页', landings: '落地页', tools: '工具', caseStudy: '案例研究', details: '详情', copyEmail: '复制邮箱', copyAcademic: '复制学校邮箱', copied: '邮箱已复制！', tryDemo: '试用 Subchefe 演示', language: '语言', terminal: '打开终端' },
   hero: {
     greeting: '你好，我是 MARCUS', availability: '欢迎项目合作与交流',
     lead: ['在代码、', '研究与', '可能性之间。'], role: ['软件工程', '与 AI 编排'],
@@ -25,11 +26,11 @@ export default {
     file: '简要档案', photoAlt: 'Marcus Querol 的照片', subtitle: '学生、研究者与开发者',
     graduation: '学业完成度', graduationAria: '学业进度',
   },
-  projects: {
+  projects: { filters: { label: '筛选项目', all: '全部', apps: '应用', agents: 'AI 智能体' },
     label: '从背景到落地', title: '让想法走出文件夹。', lead: '解决真实问题的工具。', sub: '打开文件夹，看看里面有什么。',
     count: '个项目', hint: '轻轻一点，打开新的可能', start: '起点', details: '查看项目', detailsAria: title => `查看项目 ${title}`,
     more: '其他实验都在 GitHub 上', folder: label => `${label}文件夹`, folderDefault: '项目文件夹', previews: '项目预览',
-    close: '关闭项目', tryDemo: '试用演示', repository: '浏览代码仓库', caseStudy: '查看案例研究',
+    shots: n => `${n} 张截图`, viewShots: title => `查看 ${title} 的界面`, shot: (i, n) => `第 ${i} / ${n} 张`, close: '关闭项目', tryDemo: '试用演示', repository: '浏览代码仓库', caseStudy: '查看案例研究',
   },
   landings: { label: '落地页', title: '想法的展示', lead: '用 AI 制作的落地页演示，', sub: '从需求说明到最终版式。', alt: name => `${name} 落地页的首页` },
   subchefe: {
@@ -136,7 +137,7 @@ export default {
     research: 'App SAE（SBSC 2026）· 实时推荐（ERBD 2026）· 面向老年人的软件工程与数字健康（Springer）· RPC Peixes 与 VER-SUS（SIEPE 2026）· 第二届 PET-Saúde Digital 展示会报告。完整列表见“研究”部分。',
     ai: '跨 Codex、Claude、Gemini 与 Antigravity 的编排。保留上下文、记录决策，并在工具之间保持连续。',
   },
-  contact: {
+  contact: { personal: '个人', academic: '学校',
     label: '一次交谈，也许就是开始', title: ['有想法吗？', '我们一起', '把它做出来。'],
     lead: '项目、机会、研究，或是一次关于技术的好聊天。我的联系方式就在这里。',
     copy: '复制邮箱', copied: '邮箱已复制！', copyFallback: email => `请复制地址：${email}`,
@@ -180,6 +181,8 @@ export default {
         description: '在一个屏幕上汇总邮件、日程、任务和 Moodle 截止日期，AI 智能体每天发送简报并在晚上提醒我复盘。第二版在云端 24 小时运行。',
         detail: '个人面板，在一个屏幕上汇总重要邮件、带会议链接的日程、按优先级排列的任务以及 UNIPAMPA 的 Moodle 截止日期。基于 Gemini 的智能体早上发送简报，晚上引导复盘并生成日记，周日做一周回顾，通过 Telegram 或 WhatsApp 进行。第一版只在我的电脑上运行；第二版把面板搬到了云端：部署在 Vercel 上的 Next.js、Supabase 存储数据、定时任务、ntfy 通知和个人登录，无需电脑开机即可 24 小时运行。',
         flow: ['邮件与日历', 'AI 智能体', '手机上的简报'],
+        highlights: ['云端 24 小时运行', '早间简报，晚间复盘'],
+        shotCaptions: ['“今天”页面：逾期任务、学期周数和当天日程', '拆分成步骤的 Moodle 截止任务、学习计划和邮件摘要', '智能体撰写的每周回顾：做得好的地方、瓶颈和下周重点'],
       },
       'rpc-peixes': {
         short: '从数据到曲线。', label: '科研软件',
@@ -210,7 +213,9 @@ export default {
         title: '核电站监控',
         short: '实时监控，附带审计追踪。',
         label: '团队项目',
-        description: 'SCADA 风格的反应堆监控中心，包含遥测、告警和审计。在“问题求解 IV”课程中团队完成。',
+        highlights: ['5 座模拟反应堆', 'SHA-256 链式审计', '100+ 个 Pull Request'],
+        shotCaptions: ['总览：Reactor-03 触发严重告警', 'Reactor-03 堆芯温度超过安全上限', '五座反应堆运行稳定，辐射与温度实时更新', '审计追踪，SHA-256 哈希链完整'],
+        description: 'SCADA 风格的五座反应堆监控中心，包含遥测、告警和审计。在“问题求解 IV”课程中团队完成。',
         detail: '一个学术性质的核电站监控系统，是 UNIPAMPA“问题求解 IV”课程的团队项目，成员有 Álvaro Domingues、Bruno Rocha、Bernardo Dorneles 和 José Guilherme Monteiro，指导老师为 Fabio Paulo Basso 和 Gilleanes Guedes 教授。核心采用事件驱动架构（Java EventBus）：监测温度、压力、辐射和流量，按阈值触发告警，并驱动一个深色 SCADA 风格的网页界面，这个界面源自我用 Swing 做的原型。我负责审计和用例部分：在 PostgreSQL 中实现基于 SHA-256 哈希链的只追加审计日志、登录时的生物识别和第二因素认证，以及应急协议——它会锁定核心，并用警报声和语音发出警告。团队仓库已有 100 多个 pull request。',
         flow: ['遥测', '告警', '审计'],
       },

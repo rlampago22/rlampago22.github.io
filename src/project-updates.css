@@ -23,7 +23,7 @@
 .dialog-repositories{display:flex;flex-wrap:wrap;gap:10px}
 .project-card:not(.project-card--featured):not(.project-card--wide)>p{flex-grow:1}
 /* Two-column grids would leave the last card alone, so it lies down across the row. */
-@media(max-width:850px){.project-card--usina-nuclear{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:auto auto 1fr auto auto;column-gap:28px;border:1px solid #d9e4e2;background:#eef3f2;border-radius:14px;padding:24px 26px}.project-card--usina-nuclear .project-folder-stage{grid-column:1;grid-row:1/6;height:100%;min-height:250px;padding-top:0}.project-card--usina-nuclear>:not(.project-folder-stage){grid-column:2}.project-card--usina-nuclear>p{min-height:0}.project-card--usina-nuclear .tags{align-self:end}}
+@media(max-width:850px){.project-card--usina-nuclear{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:auto auto 1fr auto auto auto;column-gap:28px;border:1px solid #d9e4e2;background:#eef3f2;border-radius:14px;padding:24px 26px}.project-card--usina-nuclear .project-folder-stage{grid-column:1;grid-row:1/6;height:100%;min-height:250px;padding-top:0}.project-card--usina-nuclear>:not(.project-folder-stage):not(.project-shots){grid-column:2}.project-card--usina-nuclear .project-shots{grid-column:1;grid-row:1/7;height:100%;min-height:250px}.project-card--usina-nuclear>p{min-height:0}.project-card--usina-nuclear .tags{align-self:end}}
 @media(max-width:600px){.project-card--usina-nuclear{grid-template-columns:.85fr 1.15fr;column-gap:16px;padding:17px 18px}.project-card--usina-nuclear .project-folder-stage{min-height:200px;margin-left:-39px;margin-right:-22px}}
 /* A card with its own page links straight to it, in the colour of that project. */
 .project-details--page{color:#1f7f71}.project-details--page:hover{color:#0f5f54}
@@ -33,5 +33,54 @@
 @media(max-width:600px){.project-highlights li{font-size:9.5px}}
 /* Featured papers stay open; the rest unfold right below them. */
 .paper-list--more{border-top:0;margin-top:0}
-/* Lab and videos join the header bar only when it has room; the mobile menu (≤600px) always lists them. */
-@media(min-width:601px) and (max-width:1180px){.navigation .nav-extra{display:none}}
+/* Lab and videos join the header bar only when it has room (above 1240px); the hamburger menu always lists them. */
+@media(min-width:601px) and (max-width:1240px){.navigation .nav-extra{display:none}}
+/* Two e-mail rows: personal first, university second, each with its own copy button and a small tag. */
+.contact-links+.contact-links{margin-top:8px}.contact-kind{font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:3px 8px}
+@media(max-width:600px){.contact-links{flex-wrap:wrap}.contact-kind{font-size:9px}}
+/* Tablet widths (601–1120px): the bar runs out of room, so the brand keeps only its "m." mark and nothing wraps. */
+@media(min-width:601px) and (max-width:1120px){.site-header .brand>span:not(.brand-symbol){display:none}.navigation{gap:clamp(10px,1.7vw,20px)}.navigation a{white-space:nowrap}.navigation .nav-contact{padding:9px 12px;gap:6px}.header-controls{margin-left:10px;gap:6px}}
+/* 601–780px: not even the compact bar fits, so the hamburger menu (the phone layout's dropdown) takes over here too. */
+@media(min-width:601px) and (max-width:780px){.header-controls{margin-left:auto}.mobile-menu{display:flex}.site-header .brand>span:not(.brand-symbol){display:inline}.navigation{display:none;position:absolute;top:calc(100% - 8px);left:0;right:0;background:#fdfbfe;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 15px 35px #30203715}.navigation.is-open{display:flex;align-items:stretch;flex-direction:column;gap:24px;font-size:13px}.navigation .nav-extra{display:revert}.navigation .nav-contact{justify-content:center;padding:13px}}
+/* Project filter: the cards outside the chosen category fade back (they stay in place, so the grid keeps its shape). */
+.project-card{transition:opacity .35s,filter .35s}.project-card[data-dim]{opacity:.22;filter:grayscale(.8)}.project-card[data-dim]:hover,.project-card[data-dim]:focus-within{opacity:.6}
+.projects-toolbar{gap:14px;flex-wrap:wrap}
+@media(max-width:850px){.projects-toolbar .folder-hint{display:none}}
+:root[data-theme="dark"] .filter-tabs button.active{background:#ece8ef;color:#141216}
+:root[data-theme="dark"] .filter-tabs button:not(.active):hover{background:#2a2630}
+.filter-tabs button{white-space:nowrap}@media(max-width:600px){.projects-toolbar{flex-direction:column;align-items:flex-start;gap:10px}}
+/* Screenshot deck: real screens of the project stacked like cards; a click opens the gallery in the project dialog. */
+.project-shots{--shot-w:76;position:relative;display:block;width:100%;height:250px;container-type:inline-size;padding:0;border:0;background:none;cursor:zoom-in;isolation:isolate;border-radius:12px}
+.project-shot{position:absolute;left:calc((100% - var(--shot-w) * 1%) / 2);top:50%;width:calc(var(--shot-w) * 1%);height:auto;aspect-ratio:1440/900;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #ddd6e0;background:#fff;box-shadow:0 14px 30px #2d203a1f;transition:transform .5s cubic-bezier(.23,1,.32,1),box-shadow .35s}
+.project-shot--0{z-index:3;transform:translateY(-50%)}
+.project-shot--1{z-index:2;transform:translateY(-50%) translate(10%,-8%) rotate(4deg) scale(.92)}
+.project-shot--2{z-index:1;transform:translateY(-50%) translate(-10%,-11%) rotate(-5deg) scale(.86)}
+.project-shots:hover .project-shot--0,.project-shots:focus-visible .project-shot--0{transform:translateY(-52%) scale(1.03);box-shadow:0 22px 40px #2d203a2e}
+.project-shots:hover .project-shot--1,.project-shots:focus-visible .project-shot--1{transform:translateY(-50%) translate(17%,-11%) rotate(7deg) scale(.92)}
+.project-shots:hover .project-shot--2,.project-shots:focus-visible .project-shot--2{transform:translateY(-50%) translate(-17%,-14%) rotate(-8deg) scale(.86)}
+.project-shots-count{position:absolute;z-index:4;right:calc((100% - var(--shot-w) * 1%) / 2 - 10px);top:calc(50% + var(--shot-w) * .3125cqw - 18px);display:inline-flex;align-items:center;gap:4px;font:10.5px var(--mono);letter-spacing:.04em;color:color-mix(in oklab,var(--shots-tint) 55%,#231c27);background:color-mix(in srgb,var(--shots-tint) 18%,#fffdfa);border:1px solid color-mix(in srgb,var(--shots-tint) 40%,transparent);border-radius:100px;padding:5px 10px;box-shadow:0 6px 14px #2d203a1a}
+.project-shots:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+:root[data-theme="dark"] .project-shot{border-color:#3a3440;box-shadow:0 14px 30px #0000005c}
+:root[data-theme="dark"] .project-shots-count{color:color-mix(in oklab,var(--shots-tint) 40%,#f2eef4);background:color-mix(in srgb,var(--shots-tint) 24%,#1b181f)}
+@media(prefers-reduced-motion:reduce){.project-shot{transition:none}}
+/* LifeOS (featured): the deck takes the folder's column, and the highlights sit with the text. */
+.project-card--featured.project-card--shots{grid-template-rows:auto auto 1fr auto auto auto}
+.project-card--featured .project-shots{--shot-w:90;grid-column:1;grid-row:1/7;height:100%;min-height:285px}
+.project-card--featured .project-highlights{grid-column:2}
+/* Phones: a side-by-side deck would be a thumbnail, so these cards stack with the screens on top. */
+@media(max-width:600px){.project-card--shots.project-card--featured,.project-card--shots.project-card--usina-nuclear{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.project-card--shots>*{grid-column:1!important}.project-card--shots .project-shots{grid-row:auto!important;order:-1;height:210px;min-height:0;margin-bottom:4px;--shot-w:82}}
+/* Gallery inside the dialog. */
+.project-dialog--shots{max-width:860px}
+.shot-gallery{margin:6px 0 22px}
+.shot-gallery-stage{border-radius:10px;overflow:hidden;border:1px solid #e2dae5;background:#fff;aspect-ratio:1440/900}
+.shot-gallery-stage img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;animation:shot-in .35s ease both}
+@keyframes shot-in{from{opacity:0}}
+.shot-gallery figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.shot-gallery-count{font:10.5px var(--mono);letter-spacing:.05em;color:var(--wine);white-space:nowrap}
+.shot-gallery-thumbs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding:2px}
+.shot-gallery-thumbs button{flex:0 0 auto;width:96px;aspect-ratio:1440/900;padding:0;border:2px solid transparent;border-radius:7px;overflow:hidden;background:none;opacity:.55;cursor:pointer;transition:opacity .2s,border-color .2s}
+.shot-gallery-thumbs button:hover{opacity:.85}.shot-gallery-thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--wine)}
+.shot-gallery-thumbs img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+:root[data-theme="dark"] .shot-gallery-stage{border-color:#3a3440;background:#1b181f}
+@media(max-width:600px){.shot-gallery-thumbs button{width:72px}.shot-gallery figcaption{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.shot-gallery-stage img{animation:none}}

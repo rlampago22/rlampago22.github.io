@@ -115,8 +115,12 @@ export default function AmbientBackground({ paused, theme }) {
       return { x: Math.random() * width, y: Math.random() * height, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: random(2, 3.6), energy: 0, dendrites: growDendrites(), seed: Math.random() * 100 };
     }
 
+    // Touch devices (phones, tablets) get a lighter background: 1x resolution and 30 fps, which is plenty for slow drifting.
+    const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+    let skipFrame = false;
+
     function resize() {
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      const ratio = Math.min(window.devicePixelRatio || 1, coarse ? 1 : 1.5);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.round(width * ratio);
@@ -344,6 +348,7 @@ export default function AmbientBackground({ paused, theme }) {
     }
 
     function loop(time) {
+      if (coarse) { skipFrame = !skipFrame; if (skipFrame) { frame = requestAnimationFrame(loop); return; } }
       const dt = Math.min(0.05, (time - (last || time)) / 1000);
       last = time;
       update(dt);

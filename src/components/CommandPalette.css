@@ -1,0 +1,36 @@
+/* Command palette: a centred sheet over a blurred page, in the site's paper/ink palette. */
+.command-palette{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0;color:var(--ink)}
+.command-palette::backdrop{background:#1d182233;backdrop-filter:blur(3px)}
+.command-palette__panel{width:min(620px,calc(100% - 32px));margin:12vh auto 0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 70px #2a1d2a33,0 4px 14px #2a1d2a1a;overflow:hidden;animation:command-in .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes command-in{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+:root[data-motion="paused"] .command-palette__panel{animation:none}
+.command-palette__search{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);color:var(--muted)}
+.command-palette__search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 16px var(--display);color:var(--ink);letter-spacing:-.2px}
+.command-palette__search input::placeholder{color:var(--muted)}
+.command-palette kbd{font:10.5px var(--mono);border:1px solid var(--line);border-radius:6px;padding:3px 7px;color:var(--muted)}
+.command-palette__list{list-style:none;margin:0;padding:6px 8px 10px;max-height:min(52vh,420px);overflow-y:auto;overscroll-behavior:contain}
+.command-palette__group{display:block;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--wine);padding:14px 10px 6px}
+.command-palette__item{display:flex;align-items:center;gap:11px;padding:10px 10px;border-radius:9px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.command-palette__item[aria-selected="true"]{background:#7f30480f;box-shadow:inset 0 0 0 1px #7f304826}
+.command-palette__item svg{color:var(--muted);flex:none}
+.command-palette__item[aria-selected="true"] svg{color:var(--wine)}
+.command-palette__dot{width:6px;height:6px;border-radius:50%;background:var(--line);margin:0 5px;flex:none}
+.command-palette__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.command-palette__hint{font:10.5px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%}
+.command-palette__empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:13px}
+.command-palette__footer{border-top:1px solid var(--line);padding:10px 18px;font:10.5px var(--mono);color:var(--muted);min-height:36px}
+:root[data-theme="dark"] .command-palette::backdrop{background:#00000066}
+:root[data-theme="dark"] .command-palette__panel{background:#1b181e;box-shadow:0 30px 70px #00000080}
+:root[data-theme="dark"] .command-palette__item[aria-selected="true"]{background:#eba2b714;box-shadow:inset 0 0 0 1px #eba2b72e}
+@media(max-width:600px){.command-palette__panel{margin-top:10px;width:calc(100% - 20px)}.command-palette__search input{font-size:16px}.command-palette__hint{display:none}.command-palette__list{max-height:60vh}}
+
+/* The floating opener: appears once the hero is out of view. */
+.command-launcher{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:9px;padding:10px 14px 10px 13px;border-radius:100px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);box-shadow:0 10px 26px #2a1d2a1f;font:600 12px var(--body,inherit);color:var(--ink);cursor:pointer;transition:opacity .25s,transform .25s,border-color .2s}
+.command-launcher kbd{font:10px var(--mono);border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:var(--muted)}
+.command-launcher:hover{border-color:var(--wine)}
+.command-launcher[data-hidden]{opacity:0;transform:translateY(10px);pointer-events:none}
+@media(hover:none){.command-launcher kbd{display:none}}
+@media(max-width:600px){.command-launcher{right:12px;bottom:12px;padding:10px 12px}}
+.command-launcher{border-color:#7f304840;background:color-mix(in srgb,var(--paper) 94%,transparent)}
+.command-launcher svg{color:var(--wine)}
+:root[data-theme="dark"] .command-launcher{background:#221e26f2;border-color:#eba2b740;color:#ece8ef;box-shadow:0 10px 26px #00000080}

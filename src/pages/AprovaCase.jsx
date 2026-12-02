@@ -72,7 +72,7 @@ export default function AprovaCase() {
     <main id="conteudo" className="aprova-page">
       <section className="aprova-hero section-wrap" aria-labelledby="aprova-title">
         <div className="aprova-hero__copy">
-          <a className="aprova-back" href={home}><ArrowLeft size={15} /> {a.back}</a>
+          <a className="aprova-back" href={`${home}#projetos`}><ArrowLeft size={15} /> {a.back}</a>
           <span className="section-label">{a.label}</span>
           <h1 id="aprova-title">{a.title}<span className="aprova-accent">.</span></h1>
           <p className="aprova-tagline">{a.tagline}</p>
@@ -107,7 +107,7 @@ export default function AprovaCase() {
         <p>{a.cta.text}</p>
         <div className="aprova-actions">
           <a className="button primary aprova-open" href={LIVE} target="_blank" rel="noreferrer">{a.open} <ArrowUpRight size={17} /></a>
-          <a className="button aprova-code" href={home}><ArrowLeft size={17} /> {a.back}</a>
+          <a className="button aprova-code" href={`${home}#projetos`}><ArrowLeft size={17} /> {a.back}</a>
         </div>
       </section>
     </main>

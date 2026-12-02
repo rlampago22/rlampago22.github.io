@@ -9,6 +9,7 @@ export default {
   common: { skip: 'Aller au contenu', brandHome: 'Marcus Querol, accueil', email: 'E-mail', lattes: 'CV Lattes', mySocials: 'Mes profils' },
   nav: { label: 'Principal', about: 'À propos', projects: 'Projets', demo: 'Démo', lab: 'Labo', videos: 'Vidéos', journey: 'Parcours', interests: 'Passions', research: 'Recherche', contact: 'Discutons' },
   controls: { light: 'Utiliser le thème clair', dark: 'Utiliser le thème sombre', play: 'Activer les animations', pause: 'Mettre en pause les animations', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu' },
+  palette: { title: 'Commandes', placeholder: 'Cherchez une section, un projet ou une action…', empty: q => `Aucun résultat pour « ${q} ».`, keys: '↑ ↓ naviguer · Entrée ouvrir · Échap fermer', groups: { go: 'Aller à', projects: 'Projets', actions: 'Actions', links: 'Profils' }, start: 'Accueil', landings: 'Landing pages', tools: 'Outils', caseStudy: 'étude de cas', details: 'détails', copyEmail: 'Copier l’e-mail', copyAcademic: 'Copier l’e-mail de l’UNIPAMPA', copied: 'E-mail copié !', tryDemo: 'Essayer la démo de Subchefe', language: 'Langue', terminal: 'Ouvrir le terminal' },
   hero: {
     greeting: 'SALUT, JE SUIS MARCUS', availability: 'Ouvert aux projets et aux rencontres',
     lead: ['Entre code,', 'recherche et', 'possibilités.'], role: ['Génie logiciel', '& orchestration d’IA'],
@@ -25,11 +26,11 @@ export default {
     file: 'Fiche rapide', photoAlt: 'Photo de Marcus Querol', subtitle: 'Étudiant, chercheur et développeur',
     graduation: 'Diplôme accompli', graduationAria: 'Progression du diplôme',
   },
-  projects: {
+  projects: { filters: { label: 'Filtrer les projets', all: 'Tous', apps: 'Applications', agents: 'Agents d’IA' },
     label: 'DU CONTEXTE À LA CONSTRUCTION', title: 'Des idées hors du dossier.', lead: 'Des outils qui résolvent de vrais problèmes.', sub: 'Ouvrez un dossier et explorez son contenu.',
     count: 'projets', hint: 'Un clic ouvre de nouvelles possibilités', start: 'Point de départ', details: 'Découvrir le projet', detailsAria: title => `Découvrir le projet ${title}`,
     more: 'D’autres expériences vivent sur GitHub', folder: label => `Dossier ${label}`, folderDefault: 'Dossier de projets', previews: 'Aperçus du projet',
-    close: 'Fermer le projet', tryDemo: 'Essayer la démo', repository: 'Explorer le dépôt', caseStudy: 'Voir l’étude de cas',
+    shots: n => `${n} écrans`, viewShots: title => `Voir les écrans de ${title}`, shot: (i, n) => `Écran ${i} sur ${n}`, close: 'Fermer le projet', tryDemo: 'Essayer la démo', repository: 'Explorer le dépôt', caseStudy: 'Voir l’étude de cas',
   },
   landings: { label: 'LANDING PAGES', title: 'Des idées en vitrine', lead: 'Démos de landing pages créées avec l’IA,', sub: 'du brief à la mise en page finale.', alt: name => `Page d’accueil de la landing page ${name}` },
   subchefe: {
@@ -136,7 +137,7 @@ export default {
     research: 'App SAE (SBSC 2026) · Recommandation en temps réel (ERBD 2026) · Génie logiciel et santé numérique pour les personnes âgées (Springer) · RPC Peixes et VER-SUS (SIEPE 2026) · retours d’expérience à la 2e Mostra PET-Saúde Digital. Liste complète dans la section Recherche.',
     ai: 'Orchestration entre Codex, Claude, Gemini et Antigravity. Contexte préservé, décisions consignées et continuité entre les outils.',
   },
-  contact: {
+  contact: { personal: 'personnel', academic: 'université',
     label: 'UNE CONVERSATION PEUT ÊTRE UN DÉBUT', title: ['Une idée ?', 'Allons-y,', 'construisons-la.'],
     lead: 'Projets, opportunités, recherche ou un bon échange sur la technologie. Mon contact est juste ici.',
     copy: 'Copier l’e-mail', copied: 'E-mail copié !', copyFallback: email => `Copiez l’adresse : ${email}`,
@@ -180,6 +181,8 @@ export default {
         description: 'E-mails, agenda, tâches et échéances Moodle sur un seul écran, avec des agents IA qui envoient le briefing du jour et m\'appellent pour le bilan du soir. La deuxième version tourne 24 h/24 dans le cloud.',
         detail: 'Tableau de bord personnel qui réunit sur un écran les e-mails prioritaires, l\'agenda avec les liens de réunion, les tâches par priorité et les échéances Moodle de l\'UNIPAMPA. Des agents Gemini envoient un briefing le matin, mènent un bilan du soir qui devient un journal et font une rétrospective le dimanche, via Telegram ou WhatsApp. La première version tournait seulement sur mon ordinateur. Avec la deuxième, le tableau de bord est passé dans le cloud : Next.js sur Vercel, données dans Supabase, routines planifiées, notifications ntfy et connexion personnelle, 24 h/24 sans que le PC soit allumé.',
         flow: ['E-mails & agenda', 'Agents d’IA', 'Briefing sur le téléphone'],
+        highlights: ['24 h/24 dans le cloud', 'Briefing le matin, bilan le soir'],
+        shotCaptions: ['Écran Aujourd’hui : échéances en retard, semaine du semestre et agenda du jour', 'Échéances Moodle découpées en étapes, plan d’étude et e-mails résumés', 'Rétrospective hebdomadaire rédigée par l’agent : réussites, blocages et priorités de la semaine suivante'],
       },
       'rpc-peixes': {
         short: 'De la donnée à la courbe.', label: 'LOGICIEL SCIENTIFIQUE',
@@ -210,7 +213,9 @@ export default {
         title: 'Centrale nucléaire',
         short: 'Supervision en temps réel, avec piste d’audit.',
         label: 'PROJET D’ÉQUIPE',
-        description: 'Centre de supervision d’un réacteur façon SCADA, avec télémétrie, alarmes et audit. Réalisé en équipe pour le cours Résolution de Problèmes IV.',
+        highlights: ['5 réacteurs simulés', 'Audit chaîné en SHA-256', '100+ pull requests'],
+        shotCaptions: ['Vue d’ensemble avec une alarme critique active sur le Réacteur-03', 'Température du cœur du Réacteur-03 dépassant la limite sûre', 'Les cinq réacteurs stables, radiation et température en temps réel', 'Piste d’audit avec une chaîne de hachage SHA-256 intacte'],
+        description: 'Centre de supervision de cinq réacteurs façon SCADA, avec télémétrie, alarmes et audit. Réalisé en équipe pour le cours Résolution de Problèmes IV.',
         detail: 'Système académique de supervision d’une centrale nucléaire, développé pour le cours Résolution de Problèmes IV de l’UNIPAMPA avec Álvaro Domingues, Bruno Rocha, Bernardo Dorneles et José Guilherme Monteiro, sous la direction des professeurs Fabio Paulo Basso et Gilleanes Guedes. Le cœur est orienté événements (un EventBus en Java) : il suit la température, la pression, la radiation et le débit, déclenche des alarmes par seuil et alimente une interface web sombre façon SCADA, née de mon prototype en Swing. Ma partie portait sur l’audit et les cas d’utilisation : la piste d’audit append-only chaînée en SHA-256 dans PostgreSQL, la biométrie et le second facteur à la connexion, et le protocole de contingence, qui verrouille le cœur et prévient par sirène et par voix. Le dépôt de l’équipe dépasse les 100 pull requests.',
         flow: ['Télémétrie', 'Alarmes', 'Audit'],
       },

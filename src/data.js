@@ -1,4 +1,6 @@
-export const email = 'marcusquerol.aluno@unipampa.edu.br';
+// The personal address is the main one (it outlives the degree); the university one stays as a second option.
+export const email = 'marcusjr2204@gmail.com';
+export const academicEmail = 'marcusquerol.aluno@unipampa.edu.br';
 export const github = 'https://github.com/rlampago22';
 export const projects = [
   {
@@ -34,6 +36,9 @@ export const projects = [
     description: 'E-mails, agenda, tarefas e prazos do Moodle em uma tela, com agentes de IA que mandam o briefing do dia e me chamam para revisar a noite. A segunda versão roda 24 horas na nuvem.',
     detail: 'Painel pessoal que reúne em uma tela e-mails prioritários, agenda com links de reunião, tarefas por prioridade e os prazos do Moodle da UNIPAMPA. Agentes com Gemini mandam um briefing de manhã, conduzem uma revisão à noite que vira diário e fazem uma retrospectiva no domingo, pelo Telegram ou pelo WhatsApp. A primeira versão rodava só no meu computador. Na segunda, o painel foi para a nuvem: Next.js na Vercel, dados no Supabase, rotinas agendadas, notificações pelo ntfy e login pessoal, funcionando 24 horas sem depender do PC ligado.',
     stack: ['Next.js', 'TypeScript', 'Gemini', 'Supabase', 'Vercel'], flow: ['E-mails & agenda', 'Agentes de IA', 'Briefing no celular'],
+    highlights: ['24 h na nuvem', 'Briefing de manhã, revisão à noite'],
+    shots: ['projects/life-os/painel.webp', 'projects/life-os/prazos.webp', 'projects/life-os/revisao.webp'],
+    shotCaptions: ['Tela Hoje: prazos atrasados, semana do semestre e agenda do dia', 'Prazos do Moodle quebrados em passos, plano de estudo e e-mails resumidos', 'Retrospectiva semanal escrita pelo agente: o que deu certo, gargalos e foco da próxima semana'],
     repository: null, featured: true,
   },
   {
@@ -65,9 +70,12 @@ export const projects = [
   {
     id: 'usina-nuclear', title: 'Usina Nuclear', short: 'Supervisão em tempo real, com trilha de auditoria.',
     category: 'Aplicações', color: '#6c8f8b', label: 'PROJETO EM EQUIPE',
-    description: 'Central de supervisão de um reator no estilo SCADA, com telemetria, alarmes e auditoria. Feita em equipe na disciplina Resolução de Problemas IV.',
+    description: 'Central de supervisão de cinco reatores no estilo SCADA, com telemetria, alarmes e auditoria. Feita em equipe na disciplina Resolução de Problemas IV.',
     detail: 'Sistema acadêmico de supervisão de uma usina nuclear, desenvolvido na disciplina Resolução de Problemas IV da UNIPAMPA com Álvaro Domingues, Bruno Rocha, Bernardo Dorneles e José Guilherme Monteiro, com orientação dos professores Fabio Paulo Basso e Gilleanes Guedes. O núcleo é orientado a eventos (EventBus em Java): acompanha temperatura, pressão, radiação e fluxo, dispara alarmes por limiar e alimenta uma interface web escura no estilo SCADA, que partiu do meu protótipo em Swing. Minha trilha foi auditoria e casos de uso: a trilha de auditoria append-only com cadeia SHA-256 no PostgreSQL, a biometria e o segundo fator no login e o protocolo de contingência, que trava o núcleo e avisa com sirene e voz. O repositório do time passa de 100 pull requests.',
     stack: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'Docker'], flow: ['Telemetria', 'Alarmes', 'Auditoria'],
+    highlights: ['5 reatores simulados', 'Auditoria com cadeia SHA-256', '+100 pull requests'],
+    shots: ['projects/usina-nuclear/alarme.webp', 'projects/usina-nuclear/alarme-grafico.webp', 'projects/usina-nuclear/central.webp', 'projects/usina-nuclear/auditoria.webp'],
+    shotCaptions: ['Visão geral com alarme crítico ativo no Reator-03', 'Temperatura do núcleo do Reator-03 passando do limite seguro', 'Os cinco reatores estáveis, com radiação e temperatura em tempo real', 'Trilha de auditoria com cadeia de hash SHA-256 íntegra'],
     repository: 'https://github.com/rlampago22/RP-IV',
   },
 ];

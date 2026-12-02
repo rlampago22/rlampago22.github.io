@@ -16,8 +16,10 @@ import Reels from './components/Reels';
 import Intro, { shouldShowIntro } from './components/Intro';
 import AmbientBackground from './components/AmbientBackground';
 import LanguageSwitcher from './components/LanguageSwitcher';
-import { email, github, instagram, orcid, lattes } from './data';
-import { useI18n, terminalAliases } from './i18n';
+import CommandPalette from './components/CommandPalette';
+import { Command, FolderOpen, Hash, Languages } from 'lucide-react';
+import { email, academicEmail, github, instagram, orcid, lattes } from './data';
+import { useI18n, terminalAliases, LANGS } from './i18n';
 
 const asset = (name) => globalThis.__PORTFOLIO_ASSETS__?.[name] || `${import.meta.env.BASE_URL}assets/${name}`;
 // The first code line is a comment and the role/description are translated (lab.models in src/i18n).
@@ -37,6 +39,10 @@ const socials = [
   { label: 'WhatsApp', href: 'https://wa.me/5553999357192', icon: MessageCircle },
 ];
 
+// Filters map to the Portuguese `category` in src/data.js (translations don't override it).
+const filterCategories = { apps: 'Aplicações', agents: 'Agentes de IA' };
+const matchesFilter = (project, filter) => filter === 'all' || project.category === filterCategories[filter];
+
 function Logo({ name, ...props }) { return <img src={asset(`${name}.svg`)} alt="" data-logo={name} {...props} />; }
 function SectionLabel({ children }) { return <span className="section-label">{children}</span>; }
 
@@ -52,6 +58,19 @@ function useMediaQuery(queryString) {
   return reduced;
 }
 
+// Screenshot gallery inside the project dialog: one large screen, thumbnails to switch, the caption doubles as alt text.
+function ShotGallery({ project }) {
+  const { t } = useI18n();
+  const [index, setIndex] = useState(0);
+  const total = project.shots.length;
+  const caption = project.shotCaptions?.[index] || project.title;
+  return <figure className="shot-gallery">
+    <div className="shot-gallery-stage"><img key={index} src={asset(project.shots[index])} alt={caption} width="1440" height="900" /></div>
+    <figcaption><span className="shot-gallery-count">{t.projects.shot(index + 1, total)}</span>{caption}</figcaption>
+    <div className="shot-gallery-thumbs">{project.shots.map((shot, i) => <button key={shot} type="button" aria-pressed={i === index} aria-label={t.projects.shot(i + 1, total)} onClick={() => setIndex(i)}><img src={asset(shot)} alt="" width="1440" height="900" loading="lazy" /></button>)}</div>
+  </figure>;
+}
+
 function ProjectDialog({ project, onClose }) {
   const { t } = useI18n();
   const dialogRef = useRef(null);
@@ -63,12 +82,13 @@ function ProjectDialog({ project, onClose }) {
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = oldOverflow; if (dialog.open) dialog.close(); };
   }, [project]);
-  return <dialog ref={dialogRef} className="project-dialog" onCancel={onClose} onClick={event => { if (event.target === dialogRef.current) onClose(); }} aria-labelledby="dialog-title">
+  return <dialog ref={dialogRef} className={`project-dialog${project?.shots ? ' project-dialog--shots' : ''}`} onCancel={onClose} onClick={event => { if (event.target === dialogRef.current) onClose(); }} aria-labelledby="dialog-title">
     {project && <>
       <button className="icon-button dialog-close" onClick={onClose} aria-label={t.projects.close}><X size={21} /></button>
       <SectionLabel>{project.label}</SectionLabel>
       <h2 id="dialog-title">{project.title}</h2>
       <p className="dialog-intro">{project.short}</p>
+      {project.shots && <ShotGallery key={project.id} project={project} />}
       <p>{project.detail}</p>
       <div className="project-flow">{project.flow.map((item, index) => <span key={item}>{index > 0 && <ArrowRight size={16} />}<b>{item}</b></span>)}</div>
       <div className="tags">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
@@ -148,7 +168,7 @@ function MiniTerminal() {
     research: t.terminal.research,
     ai: t.terminal.ai,
     stack: 'Python · TypeScript · JavaScript · Kotlin · SQL · Java\nReact Native · Expo · Streamlit · Playwright · pytest · Git',
-    contact: `${email}\n${github}\nInstagram: @marcusqueroll\nWhatsApp: +55 (53) 99935-7192`,
+    contact: `${email}\n${academicEmail}\n${github}\nInstagram: @marcusqueroll\nWhatsApp: +55 (53) 99935-7192`,
   };
   function run(value) {
     const typed = value.trim();
@@ -165,14 +185,17 @@ function MiniTerminal() {
 }
 
 export default function App() {
-  const { t, lang, content: { projects } } = useI18n();
+  const { t, lang, setLang, content: { projects } } = useI18n();
   const compactFolders = useMediaQuery('(max-width: 600px)');
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [projectFilter, setProjectFilter] = useState('all');
+  const [launcherVisible, setLauncherVisible] = useState(false);
   const [motionPaused, setMotionPaused] = useState(false);
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   const [introActive, setIntroActive] = useState(shouldShowIntro);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [copyStatus, setCopyStatus] = useState('');
+  const [copyStatus, setCopyStatus] = useState({});
   const [contactName, setContactName] = useState('');
   const [contactMessage, setContactMessage] = useState('');
   const paused = motionPaused;
@@ -220,12 +243,31 @@ export default function App() {
     return () => { hero.removeEventListener('pointermove', move); hero.removeEventListener('pointerleave', reset); reset(); };
   }, [paused]);
   useEffect(() => { try { localStorage.removeItem('portfolio-motion'); } catch {} }, []);
+  // Ctrl/⌘+K anywhere, or "/" outside a text field, opens the command palette.
+  useEffect(() => {
+    const onKey = event => {
+      const typing = event.target.closest?.('input, textarea, select, [contenteditable="true"]');
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setPaletteOpen(value => !value); }
+      else if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); setPaletteOpen(true); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  // The floating "Commands" button shows up once the hero has scrolled away.
+  useEffect(() => {
+    const hero = document.querySelector('.hero');
+    if (!hero) return undefined;
+    const observer = new IntersectionObserver(([entry]) => setLauncherVisible(!entry.isIntersecting), { threshold: 0 });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
   function toggleMotion() { setMotionPaused(value => !value); }
+  // Called from the header button (the new theme grows from it) or from the palette (no origin, so no circle).
   function toggleTheme(event) {
     const next = theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('portfolio-theme', next); } catch {}
     const apply = () => flushSync(() => setTheme(next));
-    if (!document.startViewTransition || paused) { apply(); return; }
+    if (!document.startViewTransition || paused || !event?.currentTarget) { apply(); return; }
     // The new theme spreads out from the button as a growing circle.
     const box = event.currentTarget.getBoundingClientRect();
     const x = box.left + box.width / 2;
@@ -233,11 +275,40 @@ export default function App() {
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     document.startViewTransition(apply).ready.then(() => document.documentElement.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] }, { duration: 700, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
   }
-  async function copyEmail() {
-    try { await navigator.clipboard.writeText(email); setCopyStatus('copied'); }
-    catch { setCopyStatus('fallback'); }
-    clearTimeout(copyTimeout.current); copyTimeout.current = setTimeout(() => setCopyStatus(''), 5000);
+  // copyStatus remembers which address was copied, so only that row shows the check mark.
+  async function copyEmail(address) {
+    try { await navigator.clipboard.writeText(address); setCopyStatus({ address, state: 'copied' }); }
+    catch { setCopyStatus({ address, state: 'fallback' }); }
+    clearTimeout(copyTimeout.current); copyTimeout.current = setTimeout(() => setCopyStatus({}), 5000);
   }
+  // Scrolls after the palette has closed and given the page its scrolling back.
+  function goTo(id) { setTimeout(() => { document.getElementById(id)?.scrollIntoView({ behavior: paused ? 'auto' : 'smooth' }); history.replaceState(history.state, '', `${location.pathname}${location.search}#${id}`); }, 40); }
+  function openTerminal() {
+    goTo('pesquisa');
+    setTimeout(() => {
+      const toggle = document.querySelector('.terminal-toggle');
+      if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
+      setTimeout(() => { document.getElementById('terminal-input')?.focus({ preventScroll: true }); toggle?.scrollIntoView({ behavior: 'auto', block: 'center' }); }, 120);
+    }, 60);
+  }
+  // So a visitor finds a language by any of its common names ("inglês", "english", "en").
+  const langKeywords = { pt: 'portugues portuguese portugués', en: 'ingles english inglés anglais', es: 'espanhol spanish espanol español espagnol', fr: 'frances french francés français', zh: 'chines chinese mandarim chino chinois 中文' };
+  const p = t.palette;
+  const paletteItems = [
+    ...[['inicio', p.start], ['sobre', t.nav.about], ['projetos', t.nav.projects], ['landing-pages', p.landings], ['subchefe', t.nav.demo, 'Subchefe'], ['laboratorio', t.nav.lab, 'handoff'], ['videos', t.nav.videos, 'reels @querol.ai'], ['trajetoria', t.nav.journey, 'PET-Saúde'], ['ferramentas', p.tools, 'stack'], ['interesses', t.nav.interests], ['pesquisa', t.nav.research, 'papers artigos'], ['contato', t.nav.contact, 'email whatsapp']]
+      .map(([id, label, keywords]) => ({ id: `go-${id}`, group: p.groups.go, label, keywords, icon: Hash, hint: `#${id}`, run: () => goTo(id) })),
+    ...projects.map(project => ({ id: `project-${project.id}`, group: p.groups.projects, label: project.title, hint: project.page ? p.caseStudy : project.label.toLowerCase(), keywords: `${project.short} ${project.stack.join(' ')} ${project.category}`, icon: FolderOpen,
+      run: () => { if (project.page) location.href = `${import.meta.env.BASE_URL}${project.page}?lang=${lang}`; else setTimeout(() => setSelectedProject(project), 40); } })),
+    { id: 'demo', group: p.groups.actions, label: p.tryDemo, icon: Play, run: () => goTo('subchefe') },
+    { id: 'terminal', group: p.groups.actions, label: p.terminal, icon: Terminal, keywords: 'whoami help', run: openTerminal },
+    { id: 'copy-email', group: p.groups.actions, label: p.copyEmail, hint: email, icon: Copy, run: () => { copyEmail(email); return p.copied; } },
+    { id: 'copy-academic', group: p.groups.actions, label: p.copyAcademic, hint: academicEmail, icon: Copy, run: () => { copyEmail(academicEmail); return p.copied; } },
+    { id: 'theme', group: p.groups.actions, label: theme === 'dark' ? t.controls.light : t.controls.dark, icon: theme === 'dark' ? Sun : Moon, keywords: 'tema theme dark light', run: () => toggleTheme() },
+    { id: 'motion', group: p.groups.actions, label: paused ? t.controls.play : t.controls.pause, icon: paused ? Play : Pause, keywords: 'animações motion', run: toggleMotion },
+    ...LANGS.filter(item => item.code !== lang).map(item => ({ id: `lang-${item.code}`, group: p.groups.actions, label: `${p.language}: ${item.name}`, hint: item.short, icon: Languages, keywords: `idioma language ${item.code} ${langKeywords[item.code]}`, run: () => setLang(item.code) })),
+    ...[['GitHub', github, Github, '@rlampago22'], ['Instagram', instagram, Instagram, '@marcusqueroll'], [t.common.lattes, lattes, ExternalLink, 'lattes.cnpq.br'], ['ORCID', orcid, ExternalLink, 'orcid.org'], ['WhatsApp', 'https://wa.me/5553999357192', MessageCircle, '+55 53']]
+      .map(([label, href, icon, hint]) => ({ id: `link-${label}`, group: p.groups.links, label, hint, icon, run: () => { window.open(href, '_blank', 'noopener,noreferrer'); } })),
+  ];
   return <MotionConfig reducedMotion={paused ? 'always' : 'never'}><AnimatePresence>{introActive && <Intro key="intro" onDone={() => setIntroActive(false)} />}</AnimatePresence><AmbientBackground paused={paused} theme={theme} /><div className="site-shell">
     <a className="skip-link" href="#conteudo">{t.common.skip}</a>
     <header className="site-header">
@@ -270,9 +341,10 @@ export default function App() {
 
       <section id="projetos" className="projects-section section-wrap" aria-labelledby="projects-title">
         <div className="section-heading"><div><SectionLabel>{t.projects.label}</SectionLabel><h2 id="projects-title"><DecryptedText key={lang} text={t.projects.title} animateOn="view" speed={35} maxIterations={12} pauseMotion={paused} encryptedClassName="scrambled" /></h2></div><p>{t.projects.lead}<br /> <span>{t.projects.sub}</span></p></div>
-        <div className="projects-toolbar"><span className="projects-count"><b>{String(projects.length).padStart(2, '0')}</b> {t.projects.count}</span><span className="folder-hint">{t.projects.hint} <ArrowDown size={14} /></span></div>
-        <div className="project-grid">{projects.map(project => <article className={`project-card project-card--${project.id}${project.featured ? ' project-card--featured' : ''}${project.wide ? ' project-card--wide' : ''}`} key={project.id}>
-          {project.image ? <figure className="project-figure"><img src={asset(project.image)} alt={project.imageAlt} width="1400" height="862" loading="lazy" /><figcaption>{project.highlights.map(item => <span key={item}>{item}</span>)}</figcaption></figure> : <div className="project-folder-stage" style={{ '--folder-tint': project.color }}><Folder layout={compactFolders ? 'stack' : 'spread'} label={project.label} color={project.color} theme="light" size={0.94} items={[{ title: project.flow[0], description: t.projects.start }, { title: project.flow[1], description: project.short }, { title: project.flow[2], description: project.stack.join(' · ') }]} draggable={false} zoomOnClick={true} intro={false} pauseMotion={paused} /></div>}
+        {/* The filter dims the other cards instead of removing them, so the grid (sized for every card) never opens gaps. */}
+        <div className="projects-toolbar"><span className="projects-count"><b>{String(projects.filter(project => matchesFilter(project, projectFilter)).length).padStart(2, '0')}</b> {t.projects.count}</span><div className="filter-tabs" role="group" aria-label={t.projects.filters.label}>{['all', 'apps', 'agents'].map(id => <button key={id} className={projectFilter === id ? 'active' : ''} aria-pressed={projectFilter === id} onClick={() => setProjectFilter(id)}>{t.projects.filters[id]} <span>{projects.filter(project => matchesFilter(project, id)).length}</span></button>)}</div><span className="folder-hint">{t.projects.hint} <ArrowDown size={14} /></span></div>
+        <div className="project-grid">{projects.map(project => <article className={`project-card project-card--${project.id}${project.featured ? ' project-card--featured' : ''}${project.wide ? ' project-card--wide' : ''}${project.shots ? ' project-card--shots' : ''}`} key={project.id} data-dim={!matchesFilter(project, projectFilter) || undefined}>
+          {project.image ? <figure className="project-figure"><img src={asset(project.image)} alt={project.imageAlt} width="1400" height="862" loading="lazy" /><figcaption>{project.highlights.map(item => <span key={item}>{item}</span>)}</figcaption></figure> : project.shots ? <button type="button" className="project-shots" style={{ '--shots-tint': project.color }} onClick={() => setSelectedProject(project)} aria-label={t.projects.viewShots(project.title)}>{project.shots.slice(0, 3).map((shot, i) => <img key={shot} className={`project-shot project-shot--${i}`} src={asset(shot)} alt="" width="1440" height="900" loading="lazy" decoding="async" />)}<span className="project-shots-count">{t.projects.shots(project.shots.length)} <ArrowUpRight size={13} aria-hidden="true" /></span></button> : <div className="project-folder-stage" style={{ '--folder-tint': project.color }}><Folder layout={compactFolders ? 'stack' : 'spread'} label={project.label} color={project.color} theme="light" size={0.94} items={[{ title: project.flow[0], description: t.projects.start }, { title: project.flow[1], description: project.short }, { title: project.flow[2], description: project.stack.join(' · ') }]} draggable={false} zoomOnClick={true} intro={false} pauseMotion={paused} /></div>}
           <div className="project-category">{project.label}<span className="project-dot" /></div><h3>{project.title}</h3><p>{project.description}</p>{!project.image && project.highlights && <ul className="project-highlights" style={{ '--highlight-tint': project.color }}>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>}<div className="tags">{project.stack.slice(0, 2).map(tag => <span key={tag}>{tag}</span>)}</div>{project.page
             ? <a className="project-details project-details--page" href={`${import.meta.env.BASE_URL}${project.page}?lang=${lang}`}>{t.projects.caseStudy} <ArrowUpRight size={17} /></a>
             : <button className="project-details" onClick={() => setSelectedProject(project)} aria-label={t.projects.detailsAria(project.title)}>{t.projects.details} <ArrowUpRight size={17} /></button>}
@@ -292,10 +364,12 @@ export default function App() {
 
       <section id="pesquisa" className="research-section section-wrap" aria-labelledby="research-title"><div className="section-heading"><div><SectionLabel>{t.research.label}</SectionLabel><h2 id="research-title">{t.research.title}</h2></div><p>{t.research.lead}<br /> {t.research.sub}</p></div><Publications /><div className="talk-note"><Sparkles size={18} /><p>{t.research.talk[0]} <strong>{t.research.talk[1]}</strong>{t.research.talk[2]}</p></div><MiniTerminal /></section>
 
-      <section id="contato" className="contact-section section-wrap" aria-labelledby="contact-title"><div className="contact-copy"><SectionLabel>{t.contact.label}</SectionLabel><h2 id="contact-title">{t.contact.title[0]}<br /> {t.contact.title[1]} <em>{t.contact.title[2]}</em><ArrowUpRight /></h2><p>{t.contact.lead}</p><div className="contact-links"><a href={`mailto:${email}`}>{email} <ArrowUpRight size={18} /></a><button className="icon-button" onClick={copyEmail} aria-label={t.contact.copy}>{copyStatus === 'copied' ? <Check size={17} /> : <Copy size={17} />}</button></div><span className="copy-status" role="status">{copyStatus === 'copied' ? t.contact.copied : copyStatus === 'fallback' ? t.contact.copyFallback(email) : ''}</span><div className="contact-socials"><a className="text-link" href={github} target="_blank" rel="noreferrer"><Github size={17} /> @rlampago22 <ArrowUpRight size={15} /></a><a className="text-link" href={instagram} target="_blank" rel="noreferrer"><Instagram size={17} /> @marcusqueroll <ArrowUpRight size={15} /></a><a className="text-link" href={lattes} target="_blank" rel="noreferrer">{t.common.lattes} <ArrowUpRight size={15} /></a><a className="text-link" href={orcid} target="_blank" rel="noreferrer">ORCID <ArrowUpRight size={15} /></a></div></div><form className="contact-form" onSubmit={event => { event.preventDefault(); const text = encodeURIComponent(t.contact.whatsapp(contactName.trim(), contactMessage.trim())); window.open(`https://wa.me/5553999357192?text=${text}`, '_blank', 'noopener,noreferrer'); }}><label htmlFor="contact-name">{t.contact.name}</label><input id="contact-name" name="name" autoComplete="name" required maxLength={100} placeholder={t.contact.namePlaceholder} value={contactName} onChange={event => setContactName(event.target.value)} /><label htmlFor="contact-message">{t.contact.message}</label><textarea id="contact-message" name="message" required rows={3} maxLength={2000} placeholder={t.contact.messagePlaceholder} value={contactMessage} onChange={event => setContactMessage(event.target.value)} /><button className="button primary" type="submit">{t.contact.send} <ArrowUpRight size={17} /></button><span>{t.contact.review}</span></form></section>
+      <section id="contato" className="contact-section section-wrap" aria-labelledby="contact-title"><div className="contact-copy"><SectionLabel>{t.contact.label}</SectionLabel><h2 id="contact-title">{t.contact.title[0]}<br /> {t.contact.title[1]} <em>{t.contact.title[2]}</em><ArrowUpRight /></h2><p>{t.contact.lead}</p>{[[email, t.contact.personal], [academicEmail, t.contact.academic]].map(([address, kind]) => <div className="contact-links" key={address}><a href={`mailto:${address}`}>{address} <ArrowUpRight size={18} /></a><button className="icon-button" onClick={() => copyEmail(address)} aria-label={`${t.contact.copy}: ${address}`}>{copyStatus.address === address && copyStatus.state === 'copied' ? <Check size={17} /> : <Copy size={17} />}</button><small className="contact-kind">{kind}</small></div>)}<span className="copy-status" role="status">{copyStatus.state === 'copied' ? t.contact.copied : copyStatus.state === 'fallback' ? t.contact.copyFallback(copyStatus.address) : ''}</span><div className="contact-socials"><a className="text-link" href={github} target="_blank" rel="noreferrer"><Github size={17} /> @rlampago22 <ArrowUpRight size={15} /></a><a className="text-link" href={instagram} target="_blank" rel="noreferrer"><Instagram size={17} /> @marcusqueroll <ArrowUpRight size={15} /></a><a className="text-link" href={lattes} target="_blank" rel="noreferrer">{t.common.lattes} <ArrowUpRight size={15} /></a><a className="text-link" href={orcid} target="_blank" rel="noreferrer">ORCID <ArrowUpRight size={15} /></a></div></div><form className="contact-form" onSubmit={event => { event.preventDefault(); const text = encodeURIComponent(t.contact.whatsapp(contactName.trim(), contactMessage.trim())); window.open(`https://wa.me/5553999357192?text=${text}`, '_blank', 'noopener,noreferrer'); }}><label htmlFor="contact-name">{t.contact.name}</label><input id="contact-name" name="name" autoComplete="name" required maxLength={100} placeholder={t.contact.namePlaceholder} value={contactName} onChange={event => setContactName(event.target.value)} /><label htmlFor="contact-message">{t.contact.message}</label><textarea id="contact-message" name="message" required rows={3} maxLength={2000} placeholder={t.contact.messagePlaceholder} value={contactMessage} onChange={event => setContactMessage(event.target.value)} /><button className="button primary" type="submit">{t.contact.send} <ArrowUpRight size={17} /></button><span>{t.contact.review}</span></form></section>
     </main>
     <footer className="site-footer"><a className="brand" href="#inicio"><span className="brand-symbol">m.</span><span>{t.footer.tagline}</span></a><span>© {new Date().getFullYear()} Marcus Querol</span><a href="#inicio">{t.footer.top} <ArrowUpRight size={15} /></a></footer>
     <ProjectDialog project={selectedProject} onClose={() => setSelectedProject(null)} />
+    <button className="command-launcher" data-hidden={!launcherVisible || paletteOpen || undefined} aria-hidden={!launcherVisible || undefined} tabIndex={launcherVisible ? 0 : -1} onClick={() => setPaletteOpen(true)} aria-label={t.palette.title} aria-keyshortcuts="Control+K Meta+K /"><Command size={15} aria-hidden="true" /> {t.palette.title} <kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd></button>
+    <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} items={paletteItems} />
   </div></MotionConfig>;
 }
 

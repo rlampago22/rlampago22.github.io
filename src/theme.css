@@ -23,3 +23,14 @@
 :root[data-theme="dark"] .icon-button:hover{background:#2a2630}
 .theme-toggle{width:32px;height:32px}
 :root[data-theme="dark"] img[data-logo="openai"]{filter:invert(1)}
+
+/* Page-to-page transition (portfolio ↔ AprovaAI case study): a cross-fade, with the project title flying between
+   the card and the page heading. Typed "page" so it doesn't clash with the theme switch's circle above. */
+@view-transition{navigation:auto;types:page}
+@keyframes page-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes page-in{from{opacity:0;transform:translateY(8px)}}
+:root:active-view-transition-type(page)::view-transition-old(root){animation:.25s cubic-bezier(.4,0,1,1) both page-out}
+:root:active-view-transition-type(page)::view-transition-new(root){animation:.42s cubic-bezier(.2,.8,.2,1) .05s both page-in}
+:root:active-view-transition-type(page)::view-transition-group(aprovaai-title){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.project-card--aprovaai h3,.aprova-hero h1{view-transition-name:aprovaai-title}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}

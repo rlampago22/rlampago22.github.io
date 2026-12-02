@@ -40,9 +40,10 @@
       })();
     </script>
     <title>Marcus Querol — Código, pesquisa & possibilidades</title>
+    <!-- Render-blocking (head only): the page shows its first frame with React already rendered, which the page-to-page view transition needs. -->
+    <script type="module" src="/src/main.jsx" blocking="render"></script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

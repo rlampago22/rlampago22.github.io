@@ -9,6 +9,7 @@ export default {
   common: { skip: 'Pular para o conteúdo', brandHome: 'Marcus Querol, início', email: 'E-mail', lattes: 'Currículo Lattes', mySocials: 'Minhas redes' },
   nav: { label: 'Principal', about: 'Sobre mim', projects: 'Projetos', demo: 'Demo', lab: 'Laboratório', videos: 'Vídeos', journey: 'Trajetória', interests: 'Interesses', research: 'Pesquisa', contact: 'Vamos conversar' },
   controls: { light: 'Usar tema claro', dark: 'Usar tema escuro', play: 'Ativar animações', pause: 'Pausar animações', openMenu: 'Abrir menu', closeMenu: 'Fechar menu' },
+  palette: { title: 'Comandos', placeholder: 'Busque uma seção, um projeto ou uma ação…', empty: q => `Nada encontrado para “${q}”.`, keys: '↑ ↓ navegar · Enter abrir · Esc fechar', groups: { go: 'Ir para', projects: 'Projetos', actions: 'Ações', links: 'Perfis' }, start: 'Início', landings: 'Landing pages', tools: 'Ferramentas', caseStudy: 'estudo de caso', details: 'detalhes', copyEmail: 'Copiar e-mail', copyAcademic: 'Copiar e-mail da UNIPAMPA', copied: 'E-mail copiado!', tryDemo: 'Experimentar a demo do Subchefe', language: 'Idioma', terminal: 'Abrir o terminal' },
   hero: {
     greeting: 'OLÁ, EU SOU O MARCUS', availability: 'Aberto a projetos e conexões',
     lead: ['Entre código,', 'pesquisa e', 'possibilidades.'], role: ['Engenharia de Software', '& orquestração de IA'],
@@ -25,10 +26,11 @@ export default {
     file: 'Ficha resumida', photoAlt: 'Foto de Marcus Querol', subtitle: 'Estudante, pesquisador e desenvolvedor',
     graduation: 'Graduação concluída', graduationAria: 'Progresso da graduação',
   },
-  projects: {
+  projects: { filters: { label: 'Filtrar projetos', all: 'Todos', apps: 'Aplicações', agents: 'Agentes de IA' },
     label: 'DO CONTEXTO À CONSTRUÇÃO', title: 'Ideias fora da pasta.', lead: 'Ferramentas que resolvem problemas reais.', sub: 'Abra uma pasta e explore o que tem dentro.',
     count: 'projetos', hint: 'Um clique abre novas possibilidades', start: 'Ponto de partida', details: 'Conhecer projeto', detailsAria: title => `Conhecer projeto ${title}`,
     more: 'Outros experimentos moram no GitHub', folder: label => `Pasta ${label}`, folderDefault: 'Pasta de projetos', previews: 'Prévias do projeto',
+    shots: n => `${n} telas`, viewShots: title => `Ver as telas do ${title}`, shot: (i, n) => `Tela ${i} de ${n}`,
     close: 'Fechar projeto', tryDemo: 'Experimentar demonstração', repository: 'Explorar repositório', caseStudy: 'Ver estudo de caso',
   },
   landings: { label: 'LANDING PAGES', title: 'Ideias com vitrine', lead: 'Demonstrações de landing pages criadas com IA,', sub: 'do briefing ao layout final.', alt: name => `Página inicial da landing page ${name}` },
@@ -137,7 +139,7 @@ export default {
     research: 'App SAE (SBSC 2026) · Recomendação em tempo real (ERBD 2026) · Engenharia de Software e Saúde Digital para pessoas idosas (Springer) · RPC Peixes e VER-SUS (SIEPE 2026) · relatos na II Mostra PET-Saúde Digital. Lista completa na seção Pesquisa.',
     ai: 'Orquestração entre Codex, Claude, Gemini e Antigravity. Contexto preservado, decisões registradas e continuidade entre ferramentas.',
   },
-  contact: {
+  contact: { personal: 'pessoal', academic: 'UNIPAMPA',
     label: 'UMA CONVERSA PODE SER O COMEÇO', title: ['Tem uma ideia?', 'Vamos', 'construir.'],
     lead: 'Projetos, oportunidades, pesquisa ou uma boa troca sobre tecnologia. Meu contato está logo aqui.',
     copy: 'Copiar e-mail', copied: 'E-mail copiado!', copyFallback: email => `Copie o endereço: ${email}`,

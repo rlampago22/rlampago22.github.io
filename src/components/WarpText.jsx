@@ -313,6 +313,11 @@ const WarpText = ({
     let rasterVersion = 0;
 
     const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, active: 0, activeTarget: 0 };
+    // Portfolio addition: on touch screens there is no pointer lens, so the glass renders at a lower resolution
+    // and 30 fps; the soft, blurry warp looks the same and phones keep their frame budget for scrolling.
+    const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+    const maxDpr = coarse ? 1.25 : 2;
+    let skipFrame = false;
     const startTime = performance.now();
 
     try {
@@ -320,8 +325,8 @@ const WarpText = ({
         webgl: 2,
         alpha: true,
         premultipliedAlpha: false,
-        antialias: true,
-        dpr: Math.min(window.devicePixelRatio || 1, 2)
+        antialias: false,
+        dpr: Math.min(window.devicePixelRatio || 1, maxDpr)
       });
       gl = renderer.gl;
       if (!gl) throw new Error('WebGL unavailable');
@@ -393,7 +398,7 @@ const WarpText = ({
       const rect = container.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       const textCanvas = buildTextCanvas({
         container,
         width: rect.width,
@@ -411,7 +416,7 @@ const WarpText = ({
       const rect = container.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
 
-      renderer.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      renderer.dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       renderer.setSize(rect.width, rect.height);
       program.uniforms.uResolution.value[0] = gl.drawingBufferWidth;
       program.uniforms.uResolution.value[1] = gl.drawingBufferHeight;
@@ -456,6 +461,7 @@ const WarpText = ({
 
     const loop = now => {
       if (disposed || contextLost) return;
+      if (coarse) { skipFrame = !skipFrame; if (skipFrame) { raf = requestAnimationFrame(loop); return; } }
 
       // Portfolio addition: the site's pause button stills the glass like reduced motion does.
       const still = reduceMotion || propsRef.current.paused;

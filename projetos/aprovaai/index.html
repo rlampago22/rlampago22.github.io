@@ -36,9 +36,10 @@
       })();
     </script>
     <title>AprovaAI — estudo de caso · Marcus Querol</title>
+    <!-- Render-blocking (head only): the page shows its first frame with React already rendered, which the page-to-page view transition needs. -->
+    <script type="module" src="/src/pages/aprovaai-main.jsx" blocking="render"></script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/pages/aprovaai-main.jsx"></script>
   </body>
 </html>

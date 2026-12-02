@@ -9,6 +9,7 @@ export default {
   common: { skip: 'Skip to content', brandHome: 'Marcus Querol, home', email: 'Email', lattes: 'Lattes CV', mySocials: 'My profiles' },
   nav: { label: 'Main', about: 'About', projects: 'Projects', demo: 'Demo', lab: 'Lab', videos: 'Videos', journey: 'Journey', interests: 'Interests', research: 'Research', contact: "Let's talk" },
   controls: { light: 'Use light theme', dark: 'Use dark theme', play: 'Turn animations on', pause: 'Pause animations', openMenu: 'Open menu', closeMenu: 'Close menu' },
+  palette: { title: 'Commands', placeholder: 'Search a section, project or action…', empty: q => `Nothing found for “${q}”.`, keys: '↑ ↓ move · Enter open · Esc close', groups: { go: 'Go to', projects: 'Projects', actions: 'Actions', links: 'Profiles' }, start: 'Home', landings: 'Landing pages', tools: 'Toolbox', caseStudy: 'case study', details: 'details', copyEmail: 'Copy e-mail', copyAcademic: 'Copy university e-mail', copied: 'E-mail copied!', tryDemo: 'Try the Subchefe demo', language: 'Language', terminal: 'Open the terminal' },
   hero: {
     greeting: "HI, I'M MARCUS", availability: 'Open to projects and connections',
     lead: ['Between code,', 'research and', 'possibilities.'], role: ['Software Engineering', '& AI orchestration'],
@@ -25,11 +26,11 @@ export default {
     file: 'Quick profile', photoAlt: 'Photo of Marcus Querol', subtitle: 'Student, researcher and developer',
     graduation: 'Degree completed', graduationAria: 'Degree progress',
   },
-  projects: {
+  projects: { filters: { label: 'Filter projects', all: 'All', apps: 'Applications', agents: 'AI agents' },
     label: 'FROM CONTEXT TO CONSTRUCTION', title: 'Ideas out of the folder.', lead: 'Tools that solve real problems.', sub: "Open a folder and explore what's inside.",
     count: 'projects', hint: 'One click opens new possibilities', start: 'Starting point', details: 'See project', detailsAria: title => `See project ${title}`,
     more: 'Other experiments live on GitHub', folder: label => `${label} folder`, folderDefault: 'Projects folder', previews: 'Project previews',
-    close: 'Close project', tryDemo: 'Try the demo', repository: 'Explore repository', caseStudy: 'Read the case study',
+    shots: n => `${n} screens`, viewShots: title => `See the ${title} screens`, shot: (i, n) => `Screen ${i} of ${n}`, close: 'Close project', tryDemo: 'Try the demo', repository: 'Explore repository', caseStudy: 'Read the case study',
   },
   landings: { label: 'LANDING PAGES', title: 'Ideas on display', lead: 'Landing page demos built with AI,', sub: 'from brief to final layout.', alt: name => `Home page of the ${name} landing page` },
   subchefe: {
@@ -136,7 +137,7 @@ export default {
     research: 'App SAE (SBSC 2026) · Real-time recommendation (ERBD 2026) · Software Engineering and Digital Health for older adults (Springer) · RPC Peixes and VER-SUS (SIEPE 2026) · reports at the 2nd PET-Saúde Digital Showcase. Full list in the Research section.',
     ai: 'Orchestration across Codex, Claude, Gemini and Antigravity. Preserved context, recorded decisions and continuity between tools.',
   },
-  contact: {
+  contact: { personal: 'personal', academic: 'university',
     label: 'A CONVERSATION CAN BE THE START', title: ['Got an idea?', "Let's", 'build it.'],
     lead: 'Projects, opportunities, research or a good chat about technology. My contact is right here.',
     copy: 'Copy email', copied: 'Email copied!', copyFallback: email => `Copy the address: ${email}`,
@@ -180,6 +181,8 @@ export default {
         description: 'Emails, calendar, tasks and Moodle deadlines on one screen, with AI agents that send the daily briefing and call me for an evening review. The second version runs 24/7 in the cloud.',
         detail: 'Personal dashboard that brings priority emails, a calendar with meeting links, tasks by priority and UNIPAMPA\'s Moodle deadlines onto one screen. Gemini-powered agents send a morning briefing, run an evening review that becomes a journal and do a Sunday retrospective, via Telegram or WhatsApp. The first version ran only on my computer. In the second, the dashboard moved to the cloud: Next.js on Vercel, data in Supabase, scheduled routines, ntfy notifications and a personal login, running 24/7 without needing the PC on.',
         flow: ['Email & calendar', 'AI agents', 'Briefing on the phone'],
+        highlights: ['24/7 in the cloud', 'Morning briefing, evening review'],
+        shotCaptions: ['Today screen: overdue deadlines, week of the semester and the day\'s agenda', 'Moodle deadlines broken into steps, study plan and summarised emails', 'Weekly retrospective written by the agent: what went well, bottlenecks and next week\'s focus'],
       },
       'rpc-peixes': {
         short: 'From data to curve.', label: 'SCIENTIFIC SOFTWARE',
@@ -210,7 +213,9 @@ export default {
         title: 'Nuclear Plant',
         short: 'Real-time supervision with an audit trail.',
         label: 'TEAM PROJECT',
-        description: 'SCADA-style supervision centre for a reactor, with telemetry, alarms and auditing. Built as a team for the Problem Solving IV course.',
+        highlights: ['5 simulated reactors', 'SHA-256 chained audit trail', '100+ pull requests'],
+        shotCaptions: ['Overview with a critical alarm active on Reactor-03', 'Reactor-03 core temperature crossing the safe limit', 'All five reactors stable, with live radiation and temperature', 'Audit trail with an intact SHA-256 hash chain'],
+        description: 'SCADA-style supervision centre for five reactors, with telemetry, alarms and auditing. Built as a team for the Problem Solving IV course.',
         detail: 'Academic supervision system for a nuclear power plant, developed for the Problem Solving IV course at UNIPAMPA with Álvaro Domingues, Bruno Rocha, Bernardo Dorneles and José Guilherme Monteiro, supervised by professors Fabio Paulo Basso and Gilleanes Guedes. The core is event-driven (an EventBus in Java): it tracks temperature, pressure, radiation and flow, raises threshold alarms and feeds a dark SCADA-style web interface that grew out of my Swing prototype. My track was auditing and use cases: the append-only audit trail with a SHA-256 hash chain in PostgreSQL, biometrics and the second factor at login, and the contingency protocol, which locks the core and warns with a siren and voice. The team repository has more than 100 pull requests.',
         flow: ['Telemetry', 'Alarms', 'Audit'],
       },
