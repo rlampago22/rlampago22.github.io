@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowRight, RotateCcw, ShieldCheck, Smartphone, Play, Check, ChartNoAxesCombined } from 'lucide-react';
 import './SubchefeDemo.css';
+import { useI18n } from '../i18n';
 
-const screens = [{ name: 'Hoje', route: '/' }, { name: 'Check-in', route: '/checkin' }, { name: 'Progresso', route: '/progresso' }];
+const screens = ['/', '/checkin', '/progresso'];
 const demoUrl = `${import.meta.env.BASE_URL}demos/subchefe/index.html`;
 // The app is laid out for phones, so the frame renders it at a common phone width and scales it to fit.
 const phoneWidth = 390;
 
 export default function SubchefeDemo() {
+  const { t } = useI18n();
+  const s = t.subchefe;
   const [started, setStarted] = useState(false);
   const [ready, setReady] = useState(false);
   const [generation, setGeneration] = useState(0);
@@ -40,25 +43,25 @@ export default function SubchefeDemo() {
   function reset() { setReady(false); setSelectedScreen('/'); setGeneration(value => value + 1); }
   return <section id="subchefe" className="subchefe-section section-wrap" aria-labelledby="subchefe-title">
     <div className="subchefe-copy">
-      <span className="section-label">DO MEU CELULAR PARA O SEU NAVEGADOR</span>
-      <span className="subchefe-project-badge"><Smartphone size={13} /> Projeto pessoal · Android</span>
-      <h2 id="subchefe-title">Conheça o <span>Subchefe.</span><br /> Uma rotina de cada vez.</h2>
-      <p>Criei um app para acompanhar hábitos sem transformar um dia difícil em culpa. Um check-in curto se torna uma visão do dia, do progresso e do que muda na rotina.</p>
+      <span className="section-label">{s.label}</span>
+      <span className="subchefe-project-badge"><Smartphone size={13} /> {s.badge}</span>
+      <h2 id="subchefe-title">{s.title[0]} <span>{s.title[1]}</span><br /> {s.title[2]}</h2>
+      <p>{s.lead}</p>
       <ul className="subchefe-features">
-        <li><Check size={15} /><span>Check-in, diário e pontuação explicada</span></li>
-        <li><ChartNoAxesCombined size={15} /><span>Média de sete dias e comparativos</span></li>
-        <li><ShieldCheck size={15} /><span>Dados no aparelho e IA opcional</span></li>
+        <li><Check size={15} /><span>{s.features[0]}</span></li>
+        <li><ChartNoAxesCombined size={15} /><span>{s.features[1]}</span></li>
+        <li><ShieldCheck size={15} /><span>{s.features[2]}</span></li>
       </ul>
       <div className="subchefe-stack">{['React Native', 'Expo', 'TypeScript', 'Kotlin'].map(item => <span key={item}>{item}</span>)}</div>
-      <p className="subchefe-authorship">Desenvolvido com apoio do Claude Code. Eu defini o problema, as regras e as decisões de produto e validei o app no uso real.</p>
-      <div className="subchefe-demo-notice"><span className="tiny-dot" /><p><strong>Experimente a interface real.</strong> Os registros desta demonstração são fictícios. Tempo de tela automático e notificações estão disponíveis no Android; a análise por IA aqui é ilustrativa.</p></div>
+      <p className="subchefe-authorship">{s.authorship}</p>
+      <div className="subchefe-demo-notice"><span className="tiny-dot" /><p><strong>{s.noticeStrong}</strong> {s.notice}</p></div>
     </div>
     <div className="subchefe-demo-area">
-      <div className="demo-screen-tabs" aria-label="Atalhos da demonstração">{screens.map(screen => <button key={screen.route} disabled={!ready} aria-pressed={selectedScreen === screen.route} onClick={() => navigate(screen.route)}>{screen.name}</button>)}</div>
+      <div className="demo-screen-tabs" aria-label={s.screensAria}>{screens.map((route, index) => <button key={route} disabled={!ready} aria-pressed={selectedScreen === route} onClick={() => navigate(route)}>{s.screens[index]}</button>)}</div>
       <div className="demo-phone"><div className="demo-phone-top"><span>Subchefe</span><span>DEMO</span></div><div className="demo-phone-screen" ref={screenRef}>
-        {!started ? <div className="demo-launch"><span className="demo-app-icon">S<span>↗</span></span><h3>Pequenos passos.<br />Uma rotina possível.</h3><p>Explore o app, faça um check-in e veja os gráficos com dados de exemplo.</p>{isLocalFile ? <p className="demo-file-notice">Para usar a demonstração, abra o portfólio pela prévia local ou por uma hospedagem web.</p> : <button className="button primary" onClick={() => setStarted(true)}><Play size={15} /> Experimentar o app <ArrowRight size={15} /></button>}<span className="demo-local-label"><ShieldCheck size={13} /> Nenhuma conta ou chave de API</span></div> : <><iframe ref={frameRef} key={generation} src={demoUrl} title="Demonstração interativa do Subchefe com dados fictícios" sandbox="allow-scripts allow-same-origin allow-modals" loading="lazy" /><span className={`demo-loading ${ready ? 'is-ready' : ''}`} role="status">{ready ? 'Demonstração pronta' : 'Abrindo demonstração…'}</span></>}
+        {!started ? <div className="demo-launch"><span className="demo-app-icon">S<span>↗</span></span><h3>{s.launchTitle[0]}<br />{s.launchTitle[1]}</h3><p>{s.launchText}</p>{isLocalFile ? <p className="demo-file-notice">{s.fileNotice}</p> : <button className="button primary" onClick={() => setStarted(true)}><Play size={15} /> {s.start} <ArrowRight size={15} /></button>}<span className="demo-local-label"><ShieldCheck size={13} /> {s.noAccount}</span></div> : <><iframe ref={frameRef} key={generation} src={demoUrl} title={s.frameTitle} sandbox="allow-scripts allow-same-origin allow-modals" loading="lazy" /><span className={`demo-loading ${ready ? 'is-ready' : ''}`} role="status">{ready ? s.ready : s.loading}</span></>}
       </div><div className="demo-phone-bottom" /></div>
-      <div className="demo-bottom-controls"><span>Interface do app · dados fictícios</span>{started ? <button onClick={reset}><RotateCcw size={13} /> Reiniciar demo</button> : <span><Smartphone size={13} /> Toque para explorar</span>}</div>
+      <div className="demo-bottom-controls"><span>{s.footer}</span>{started ? <button onClick={reset}><RotateCcw size={13} /> {s.reset}</button> : <span><Smartphone size={13} /> {s.touch}</span>}</div>
     </div>
   </section>;
 }

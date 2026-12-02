@@ -3,6 +3,7 @@
 // Adapted from the React Bits component supplied with this project.
 import { Children, isValidElement, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './Folder.css';
+import { useI18n } from '../i18n';
 
 const TAU = Math.PI * 2;
 const STEP = 1 / 240;
@@ -793,6 +794,7 @@ const Folder = ({
   style,
   children
 }) => {
+  const { t } = useI18n();
   const previewId = useId();
   const rootRef = useRef(null);
   const toggleRef = useRef(null);
@@ -1865,7 +1867,7 @@ const Folder = ({
       <div
         className="folder-stage"
         role="group"
-        aria-label={label ? `Pasta ${label}` : 'Pasta de projetos'}
+        aria-label={label ? t.projects.folder(label) : t.projects.folderDefault}
         onClick={toggle}
       >
         <button
@@ -1893,7 +1895,7 @@ const Folder = ({
           )}
         </div>
 
-        <div id={previewId} className="folder-previews" role="group" aria-label="Prévias do projeto">
+        <div id={previewId} className="folder-previews" role="group" aria-label={t.projects.previews}>
         {entries.map((item, index) => {
           const interactive = isOpen || outside.includes(index);
           return (

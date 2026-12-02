@@ -1,0 +1,87 @@
+/* AprovaAI case study. Light colours only: scripts/postcss-dark-theme.js derives the dark twins.
+   The teal is the app's own accent, so the page reads as AprovaAI while keeping the portfolio's type. */
+.aprova-page{--aprova:#0f7f72;--aprova-on:#fff;--aprova-soft:#e3f1ee;--aprova-line:#cfe3de}
+/* Custom properties get no automatic dark twin, so the teal is tuned by hand for the dark theme. */
+:root[data-theme="dark"] .aprova-page{--aprova:#45c9b3;--aprova-on:#062420;--aprova-soft:#11201e;--aprova-line:#21403b}
+.aprova-header .header-controls{display:flex;align-items:center;gap:8px}
+.aprova-accent{color:var(--aprova)}
+
+.aprova-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center;padding-top:40px}
+.aprova-back{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:34px;transition:color .2s}
+.aprova-back:hover{color:var(--aprova)}
+.aprova-hero h1{font-size:clamp(54px,7vw,92px);font-weight:500;letter-spacing:-4px;line-height:1;margin:0}
+.aprova-tagline{font:500 clamp(20px,2vw,25px)/1.35 var(--display);letter-spacing:-.6px;margin:22px 0 0;max-width:520px}
+.aprova-lead{font-size:14px;line-height:1.9;color:var(--muted);margin:18px 0 0;max-width:540px}
+.aprova-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+/* Extra .aprova-page beats the theme's ":root[data-theme] .button.primary". */
+.aprova-page .aprova-actions .button.primary.aprova-open{background:var(--aprova);color:var(--aprova-on);box-shadow:0 7px 18px #0f7f7222}
+.aprova-actions .button.primary.aprova-open:hover{transform:translateY(-2px)}
+.aprova-code{border:1px solid var(--line);gap:10px}
+.aprova-code:hover{border-color:var(--aprova);color:var(--aprova)}
+.aprova-live{display:flex;align-items:center;gap:9px;font:11px var(--mono);color:var(--muted);margin:18px 0 0}
+.aprova-live>span{width:7px;height:7px;border-radius:50%;background:#1aa489;box-shadow:0 0 0 4px #1aa48922}
+.aprova-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:40px 0 0;border-top:1px solid var(--line)}
+.aprova-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px;padding:18px 14px 0 0}
+.aprova-stats>div+div{padding-left:14px;border-left:1px solid var(--line)}
+.aprova-stats dd{margin:0;font:500 30px/1 var(--display);letter-spacing:-1px;color:var(--aprova)}
+.aprova-stats dt{font-size:11.5px;line-height:1.5;color:var(--muted)}
+
+.aprova-phone-wrap{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.aprova-phone{width:min(300px,100%);aspect-ratio:390/844;padding:10px;border-radius:44px;background:#1d2124;box-shadow:0 30px 60px #0f201c2e,inset 0 0 0 1.5px #3a4044}
+.aprova-phone__screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0d1417}
+.aprova-phone__screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .35s ease,transform .5s cubic-bezier(.23,1,.32,1)}
+.aprova-phone__screen img[data-active]{opacity:1;transform:none}
+.aprova-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:440px}
+.aprova-tabs button{font-size:11px;font-weight:700;padding:7px 11px;border-radius:100px;background:transparent;border:1px solid var(--line);color:var(--muted);transition:background .2s,color .2s,border-color .2s}
+.aprova-tabs button:hover{color:var(--aprova);border-color:var(--aprova-line)}
+.aprova-tabs button[aria-selected="true"]{background:var(--aprova);border-color:var(--aprova);color:var(--aprova-on)}
+.aprova-phone-wrap figcaption{font-size:12.5px;line-height:1.7;color:var(--muted);text-align:center;max-width:330px;min-height:43px}
+
+.aprova-cycle{border-top:1px solid var(--line)}
+.aprova-cycle h2,.aprova-build h2{margin:0 0 36px}
+.aprova-cycle ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:none}
+.aprova-cycle li{border-top:2px solid var(--aprova);padding-top:18px}
+.aprova-cycle li>span{font:11px var(--mono);color:var(--aprova)}
+.aprova-cycle h3{font-size:20px;font-weight:500;letter-spacing:-.5px;margin:10px 0 8px}
+.aprova-cycle p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+
+.aprova-build{border-top:1px solid var(--line)}
+.aprova-build__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.aprova-build__grid article{border:1px solid var(--line);border-radius:14px;padding:24px 26px;background:#fbfafc}
+.aprova-build__grid h3{font-size:19px;font-weight:500;letter-spacing:-.5px;margin:0 0 10px}
+.aprova-build__grid p{font-size:13px;line-height:1.85;color:var(--muted);margin:0}
+.aprova-stack{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.aprova-stack>span{font:11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.aprova-stack .tags{margin:0}
+.aprova-authorship{font-size:12.5px;line-height:1.8;color:var(--muted);margin:22px 0 0}
+.aprova-next{margin-top:34px;border:1px solid var(--aprova-line);background:var(--aprova-soft);border-radius:14px;padding:22px 26px}
+.aprova-next .section-label{color:var(--aprova);margin-bottom:8px}
+.aprova-next p{margin:0;font-size:13.5px;line-height:1.8}
+
+.aprova-cta{border-top:1px solid var(--line);text-align:center;display:flex;flex-direction:column;align-items:center}
+.aprova-cta h2{margin:0}
+.aprova-cta>p{font-size:14px;color:var(--muted);margin:14px 0 0}
+.aprova-cta .aprova-actions{justify-content:center}
+.aprova-page~.site-footer{display:flex;align-items:center;justify-content:space-between;height:110px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+
+@media(max-width:900px){
+  .aprova-hero{grid-template-columns:1fr;gap:48px;padding-top:36px}
+  .aprova-cycle ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}
+}
+@media(max-width:600px){
+  .aprova-hero h1{letter-spacing:-2.5px}
+  .aprova-back{margin-bottom:24px}
+  .aprova-lead{font-size:13px}
+  .aprova-actions .button{flex:1 1 auto}
+  .aprova-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aprova-stats>div{padding:16px 10px 16px 0}
+  .aprova-stats>div+div{padding-left:0;border-left:0}
+  .aprova-stats>div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+  .aprova-stats>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .aprova-stats dd{font-size:26px}
+  .aprova-phone{width:min(270px,100%)}
+  .aprova-cycle ol,.aprova-build__grid{grid-template-columns:1fr}
+  .aprova-build__grid article{padding:20px}
+  .aprova-page~.site-footer{height:auto;padding-block:26px;flex-direction:column;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.aprova-phone__screen img{transition:none}}

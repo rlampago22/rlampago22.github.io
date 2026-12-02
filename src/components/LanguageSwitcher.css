@@ -1,0 +1,10 @@
+.lang-switch{position:relative;flex-shrink:0}
+.lang-switch__button{height:32px;min-width:32px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);letter-spacing:.04em;cursor:pointer;transition:background .2s}
+.lang-switch__button:hover,.lang-switch__button[aria-expanded="true"]{background:#ebe6ed}
+.lang-switch__menu{position:absolute;top:calc(100% + 8px);right:0;z-index:40;min-width:158px;padding:6px;display:flex;flex-direction:column;gap:2px;background:#fdfbfe;border:1px solid var(--line);border-radius:14px;box-shadow:0 15px 35px #30203722;animation:lang-switch-in .18s ease-out}
+.lang-switch__menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:inherit;font:500 13px/1.2 'Manrope',system-ui,sans-serif;text-align:left;cursor:pointer}
+.lang-switch__menu button:hover,.lang-switch__menu button:focus-visible{background:#f1ecf2;outline:none}
+.lang-switch__menu button[aria-checked="true"]{color:var(--wine);font-weight:700}
+@keyframes lang-switch-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+:root[data-motion="paused"] .lang-switch__menu{animation:none}
+@media(max-width:600px){.lang-switch__button{height:29px;padding:0 8px}}

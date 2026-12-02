@@ -1,7 +1,11 @@
 # Portfólio — Marcus Querol
 
-Versão React do portfólio fornecido, com composição inspirada no hero 3D do MotionSites, retrato com boina bordô, avatar que reage ao cursor/toque, movimento dentro das letras e os componentes DecryptedText e Folder enviados nos anexos. Inclui cinco projetos e a demonstração web do Subchefe.
+Versão React do portfólio fornecido, com composição inspirada no hero 3D do MotionSites, retrato com boina bordô, avatar que reage ao cursor/toque, movimento dentro das letras e os componentes DecryptedText e Folder enviados nos anexos. Inclui oito projetos e a demonstração web do Subchefe.
 
+
+## Página do AprovaAI
+
+O AprovaAI tem uma página própria de estudo de caso em `projetos/aprovaai/` (entrada `src/pages/aprovaai-main.jsx`, componente `src/pages/AprovaCase.jsx`). O Vite gera as duas páginas (`build.rollupOptions.input` em `vite.config.js`). A página fica em `/projetos/` porque `/aprovaai/` no mesmo domínio já é o próprio app, publicado pelo repositório `rlampago22/aprovaai`. As telas em `public/assets/projects/aprovaai/` são capturas reais do app no ar (390 × 844, 2×). Os textos da página ficam no bloco `aprovaai` de cada arquivo em `src/i18n/`, e os links entre o portfólio e a página levam o idioma junto (`?lang=`). Um card com `page` em `src/data.js` abre essa página em vez da janela de detalhes.
 ## Abrir
 
 - Abra `exports/portfolio-marcus.html` diretamente no navegador. Esse arquivo reúne aplicação, estilos, retrato e logos. As fontes do Google carregam pela internet, com fontes locais alternativas.
@@ -12,7 +16,9 @@ Versão React do portfólio fornecido, com composição inspirada no hero 3D do 
 
 ## Conteúdo e edição
 
-- `src/data.js`: seis projetos (incluindo o RPC Peixes, software científico orientado pelo Prof. Marcus Vinicius Morini Querol), tecnologias, descrições, artigos e contatos.
+- Idiomas: `src/i18n/`. `pt.js` tem os textos da interface em português e `src/data.js` continua sendo a fonte do conteúdo longo; `en.js`, `es.js`, `fr.js` e `zh.js` trazem a interface traduzida e, em `content`, as traduções do conteúdo por id. O idioma vem de `?lang=xx` no link, depois da última escolha do visitante e por fim do idioma do navegador (inglês se nenhum bater). Ao trocar pelo botão, o link na barra de endereço passa a abrir naquele idioma. Ao editar um texto em `data.js`, atualize também as traduções. Para um idioma novo: copie `en.js`, traduza e registre em `LANGS` no `src/i18n/index.jsx`.
+- `src/data.js`: oito projetos (Subchefe, Handoff entre agentes, Sistema San Rafael, LifeOS, RPC Peixes, este orientado pelo Prof. Marcus Vinicius Morini Querol, AprovaAI, Segurança com IA e Usina Nuclear, estes dois últimos com o crédito das equipes), tecnologias, descrições, artigos, vídeos e contatos. O card "Handoff entre agentes" reúne o Antigravity Handoff e o Codex Handoff e mostra um botão para cada repositório (`repositories`); uma entrada com `icon: 'link'` vira um link comum, como o DOI do Zenodo no card "Segurança com IA". Em telas de duas colunas, o card da Usina se deita na linha inteira para a grade não deixar um card sozinho.
+- `src/components/Reels.*`: seção "Ideias em vídeo" com cinco vídeos escolhidos por Marcus (quatro do @querol.ai, incluindo um recorte do primeiro ato de "A Mesa Vazia", e o reel do paraquedas da campanha do livro "A Vida Após a Morte") em celulares em leque. O vídeo da frente toca sem som quando a seção aparece e para com o botão de pausa do site; dá para trocar pelas setas, pelo teclado, arrastando ou clicando nos celulares laterais. Os MP4 (540p, até 1 Mbps, áudio AAC 64k) e as capas ficam em `public/assets/reels/`; textos em `reels` no `src/data.js` e nas traduções.
 - `src/App.jsx`: hero, fluxo demonstrativo de IA, apresentação, trajetória, terminal e contato.
 - `src/styles.css`: identidade visual e responsividade.
 - `src/components/`: componentes React Bits adaptados dos prompts fornecidos, com teclado e pausa controlada pelo site.
@@ -42,7 +48,7 @@ O avatar atual é o retrato transparente transformado em camadas com perspectiva
 
 As animações iniciam automaticamente em cada visita, conforme solicitado. O avatar faz uma saudação após o retrato carregar e mantém a flutuação; o nome tem animação contínua dentro das letras. O botão do topo pausa e retoma tudo durante a visita. A pausa antiga salva no navegador é descartada, e o botão do avatar também permite retomar. A preferência explícita de autoplay do site prevalece sobre a configuração de reduzir movimento do sistema.
 
-Foram mantidos os contatos, repositórios, formação, vínculos e publicações do HTML fornecido. Não foram acrescentados links fictícios de redes sociais; as playlists vêm do perfil público de Marcus no Spotify. As métricas de economia de tokens sem metodologia no documento original não foram repetidas. A tradução parcial PT/EN foi substituída por uma apresentação consistente em português. O retrato é uma imagem com movimento e perspectiva, não um modelo 3D volumétrico.
+Foram mantidos os contatos, repositórios, formação, vínculos e publicações do HTML fornecido. Não foram acrescentados links fictícios de redes sociais; as playlists vêm do perfil público de Marcus no Spotify. As métricas de economia de tokens sem metodologia no documento original não foram repetidas. O site está em cinco idiomas (português, inglês, espanhol, francês e chinês simplificado), com o seletor de idioma no topo. O retrato é uma imagem com movimento e perspectiva, não um modelo 3D volumétrico.
 
 ## Próximos ajustes sugeridos
 

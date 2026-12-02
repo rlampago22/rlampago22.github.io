@@ -10,25 +10,12 @@ export const projects = [
     repository: null, demo: '#subchefe', featured: true,
   },
   {
-    id: 'antigravity-handoff', title: 'Antigravity Handoff', short: 'Contexto que acompanha você.',
-    category: 'Agentes de IA', color: '#a49acb', label: 'PONTE DE CONTEXTO',
-    description: 'Leve o contexto do Antigravity para o Codex e continue de onde parou.',
-    detail: 'Reúne objetivos, conversas recentes, estado do Git e artefatos em um documento Markdown para continuar o trabalho em outro agente sem reconstruir todo o contexto.',
-    stack: ['Python', 'PowerShell', 'Shell'], flow: ['Antigravity', 'context.md', 'Codex'],
-  },
-  {
-    id: 'antigravity-remote', title: 'Antigravity Remote', short: 'Seus agentes, a um toque.',
-    category: 'Agentes de IA', color: '#749e8f', label: 'CONTROLE REMOTO',
-    description: 'Deixo o computador ligado e mando instruções para os agentes de qualquer lugar pelo Telegram. Até de Nárnia, se o PC estiver ligado.',
-    detail: 'Um bot em Python para o Telegram: com o computador ligado, mando instruções em tempo real para os agentes do Google Antigravity de onde eu estiver, acompanho os logs ao vivo e recebo alertas de voz quando algo termina ou precisa de mim.',
-    stack: ['Python', 'Telegram API'], flow: ['Telegram', 'Comandos', 'Agente'],
-  },
-  {
-    id: 'codex-handoff', title: 'Codex Handoff', short: 'Menos repetição. Mais contexto.',
-    category: 'Agentes de IA', color: '#bc8c74', label: 'CONTINUIDADE ENTRE IAS',
-    description: 'Transfira o essencial de uma sessão do Codex para Claude ou Gemini.',
-    detail: 'Extrai o contexto relevante das sessões do Codex com Python e SQLite e organiza uma passagem de trabalho para outros assistentes, como Claude, Gemini e Cursor.',
-    stack: ['Python', 'SQLite', 'JSON'], flow: ['Codex', 'Handoff', 'Claude / Gemini'],
+    id: 'agent-handoff', title: 'Handoff entre agentes', short: 'Troca a ferramenta, fica o contexto.',
+    category: 'Agentes de IA', color: '#a49acb', label: 'CONTINUIDADE ENTRE IAS',
+    description: 'Duas pontes que levam o contexto de uma sessão de IA para outra: do Antigravity para o Codex e do Codex para Claude ou Gemini.',
+    detail: 'Quando um agente para no meio do trabalho, recomeçar em outro costuma significar explicar tudo de novo. Criei duas pontes para isso. O Antigravity Handoff reúne objetivos, conversas recentes, estado do Git e artefatos em um documento Markdown pronto para o Codex. O Codex Handoff lê as sessões do Codex com Python e SQLite e organiza a passagem de trabalho para Claude, Gemini ou Cursor. Nos dois casos, a próxima ferramenta começa de onde a anterior parou.',
+    stack: ['Python', 'SQLite', 'PowerShell'], flow: ['Antigravity / Codex', 'handoff.md', 'Claude / Gemini'],
+    repositories: [{ name: 'antigravity-handoff', url: 'https://github.com/rlampago22/antigravity-handoff' }, { name: 'codex-handoff', url: 'https://github.com/rlampago22/codex-handoff' }],
   },
   {
     id: 'SISTEMA-SAN-RAFAEL', title: 'Sistema San Rafael', short: 'Gestão que simplifica a rotina.',
@@ -40,10 +27,10 @@ export const projects = [
   {
     id: 'life-os', title: 'LifeOS', short: 'Meu dia em um só painel.',
     category: 'Agentes de IA', color: '#c49a5a', label: 'PAINEL PESSOAL',
-    description: 'E-mails, agenda, tarefas e prazos do Moodle em uma tela, com agentes de IA que mandam o briefing do dia e me chamam para revisar a noite.',
-    detail: 'Protótipo pessoal que reúne em uma tela e-mails prioritários, agenda com links de reunião, tarefas por prioridade e os prazos do Moodle da UNIPAMPA, coletados com Playwright. Agentes com Gemini enviam um briefing de manhã, conduzem uma revisão à noite que vira diário e fazem uma retrospectiva no domingo, tudo pelo Telegram ou WhatsApp. Os dados ficam no próprio computador. Construí e testei com as minhas contas, mas não segui com o desenvolvimento.',
-    stack: ['Next.js', 'TypeScript', 'Gemini', 'Playwright'], flow: ['E-mails & agenda', 'Agentes de IA', 'Briefing no celular'],
-    repository: null,
+    description: 'E-mails, agenda, tarefas e prazos do Moodle em uma tela, com agentes de IA que mandam o briefing do dia e me chamam para revisar a noite. A segunda versão roda 24 horas na nuvem.',
+    detail: 'Painel pessoal que reúne em uma tela e-mails prioritários, agenda com links de reunião, tarefas por prioridade e os prazos do Moodle da UNIPAMPA. Agentes com Gemini mandam um briefing de manhã, conduzem uma revisão à noite que vira diário e fazem uma retrospectiva no domingo, pelo Telegram ou pelo WhatsApp. A primeira versão rodava só no meu computador. Na segunda, o painel foi para a nuvem: Next.js na Vercel, dados no Supabase, rotinas agendadas, notificações pelo ntfy e login pessoal, funcionando 24 horas sem depender do PC ligado.',
+    stack: ['Next.js', 'TypeScript', 'Gemini', 'Supabase', 'Vercel'], flow: ['E-mails & agenda', 'Agentes de IA', 'Briefing no celular'],
+    repository: null, featured: true,
   },
   {
     id: 'rpc-peixes', title: 'RPC Peixes', short: 'Do dado à curva.',
@@ -54,6 +41,31 @@ export const projects = [
     highlights: ['3 modelos de regressão', '25 testes automatizados', 'Local e offline'],
     image: 'projects/rpc-peixes-grafico.webp', imageAlt: 'Gráfico do RPC Peixes: relação peso–comprimento de 10 grumatãs da Barragem Sanchurí, com curva potencial ajustada e intervalo de confiança de 95%',
     repository: null, wide: true,
+  },
+  {
+    id: 'aprovaai', title: 'AprovaAI', short: 'Estudo para concurso, no ritmo de cada um.',
+    category: 'Aplicações', color: '#2f9e8c', label: 'PRODUTO · NO AR',
+    description: 'App de estudos para concurso público: 1.337 questões, um roteiro novo a cada dia e a explicação de cada alternativa.',
+    detail: 'App de estudos para o concurso de Assistente em Administração do IFFar (Edital 406/2026, banca Fundatec), desenvolvido com programação assistida por IA. Organiza os 55 tópicos do edital, monta o roteiro de cada dia a partir da energia e do tempo disponível e explica cada alternativa das 1.337 questões, 633 delas de provas oficiais. Roda inteiro no navegador, sem cadastro. Uma versão com contas e vários editais está em desenvolvimento.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vitest'], flow: ['Edital', 'Roteiro do dia', 'Questões explicadas'],
+    page: 'projetos/aprovaai/', live: 'https://rlampago22.github.io/aprovaai/',
+    repositories: [{ name: 'aprovaai', url: 'https://github.com/rlampago22/aprovaai' }],
+  },
+  {
+    id: 'seguranca-ia', title: 'Segurança com IA', short: 'Código gerado por IA, protegido na medida do risco.',
+    category: 'Agentes de IA', color: '#b07285', label: 'PESQUISA · SEGURANÇA',
+    description: 'Uma skill que leva agentes de código a proteger o app na medida do risco e um experimento sobre como o prompt muda a detecção de vulnerabilidades por um LLM.',
+    detail: 'Duas frentes para a mesma pergunta: dá para confiar na IA quando o assunto é a segurança do código? A primeira é a contextual-security, uma skill para agentes de código baseada no OWASP ASVS 5.0. Ela identifica o tipo de app, escolhe o nível de proteção (N1 a N3), aplica só as regras que valem para ele e confere o resultado com um script antes de o agente dizer que terminou. Nos testes com o Antigravity, os apps gerados passaram de 11 para 28 dos 28 critérios de segurança avaliados. A segunda é um experimento controlado da disciplina de Verificação e Validação, feito com Gabriel Martinez, Kaique Schio, Luan Martins, Pedro Ayres e Vinicius Gonçalves: o GPT-4.1-mini analisou 120 casos em Java do OWASP Benchmark, cinco vezes cada, com quatro estratégias de prompt. O modelo encontrou quase todas as falhas, mas gerou muitos alarmes falsos. O Chain-of-Thought teve o melhor F1 (0,848) e também foi o menos estável entre as repetições. Código, prompts e respostas estão no pacote de replicação arquivado no Zenodo.',
+    stack: ['OWASP ASVS', 'Python', 'Agent Skills', 'Azure OpenAI'], flow: ['Perfil do app', 'Regras do ASVS', 'Checagem final'],
+    repositories: [{ name: 'vv-llm-vulnerabilidades', url: 'https://github.com/rlampago22/vv-llm-vulnerabilidades' }, { name: 'Zenodo · DOI', url: 'https://doi.org/10.5281/zenodo.24454531', icon: 'link' }],
+  },
+  {
+    id: 'usina-nuclear', title: 'Usina Nuclear', short: 'Supervisão em tempo real, com trilha de auditoria.',
+    category: 'Aplicações', color: '#6c8f8b', label: 'PROJETO EM EQUIPE',
+    description: 'Central de supervisão de um reator no estilo SCADA, com telemetria, alarmes e auditoria. Feita em equipe na disciplina Resolução de Problemas IV.',
+    detail: 'Sistema acadêmico de supervisão de uma usina nuclear, desenvolvido na disciplina Resolução de Problemas IV da UNIPAMPA com Álvaro Domingues, Bruno Rocha, Bernardo Dorneles e José Guilherme Monteiro, com orientação dos professores Fabio Paulo Basso e Gilleanes Guedes. O núcleo é orientado a eventos (EventBus em Java): acompanha temperatura, pressão, radiação e fluxo, dispara alarmes por limiar e alimenta uma interface web escura no estilo SCADA, que partiu do meu protótipo em Swing. Minha trilha foi auditoria e casos de uso: a trilha de auditoria append-only com cadeia SHA-256 no PostgreSQL, a biometria e o segundo fator no login e o protocolo de contingência, que trava o núcleo e avisa com sirene e voz. O repositório do time passa de 100 pull requests.',
+    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'Docker'], flow: ['Telemetria', 'Alarmes', 'Auditoria'],
+    repository: 'https://github.com/rlampago22/RP-IV',
   },
 ];
 
@@ -159,4 +171,17 @@ export const languages = [
 export const landings = [
   { id: 'jazean', name: 'JAZEAN', kind: 'Café especial · loja', domain: 'jazean · estudo', description: 'Landing e loja de café de origem única: xícara 3D que gira ao arrastar, parallax, seções de terroir, torra e preparo, carrinho e versão em português.', stack: ['React', 'TypeScript', 'Tailwind', 'Three.js'] },
   { id: 'clinica', name: 'Instituto Alegrete', kind: 'Clínica · Alegrete', domain: 'instituto-alegrete · estudo', description: 'Versão sóbria e editorial para uma clínica, com especialidades, inovação, assistente virtual e agendamento.', stack: ['HTML', 'Tailwind', 'JavaScript'] },
+];
+
+// Vídeos curtos feitos com IA. Os MP4 (720p, áudio leve) e as capas ficam em public/assets/reels/.
+// Para trocar um vídeo, substitua <id>.mp4 e <id>-poster.jpg e ajuste o texto aqui e nas traduções (content.reels).
+export const reelSeries = {
+  querol: { handle: '@querol.ai', url: 'https://www.instagram.com/querol.ai/' },
+};
+export const reels = [
+  { id: 'estreia', series: 'querol', duration: 55, title: 'A cara nova do @querol.ai', topic: 'Estreia · identidade e personagens' },
+  { id: 'dias-comuns', series: 'querol', duration: 139, title: 'O que tem por baixo de “seja apaixonada pelos seus dias comuns”', topic: 'Psicologia' },
+  { id: 'paraquedas', duration: 29, title: 'Um paraquedas para a vida após a morte', topic: 'Animação para lançamento de livro', byline: 'Campanha de livro' },
+  { id: 'mesa-vazia', series: 'querol', duration: 55, title: 'Você já perdeu um amigo por política?', topic: 'Recorte · A ilusão do caráter' },
+  { id: 'marco-aurelio', series: 'querol', duration: 22, title: 'Seja seu próprio salvador', topic: 'Filosofia · Marco Aurélio' },
 ];

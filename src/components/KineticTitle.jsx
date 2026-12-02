@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import './KineticTitle.css';
+import { useI18n } from '../i18n';
 
 // All effect layers share the same glyphs, so their paint stays inside the
 // letters. Assistive technology receives the name once, without scrambling.
 export default function KineticTitle({ text = 'Marcus Querol', paused = false }) {
+  const { t } = useI18n();
   const stopped = Boolean(paused);
   const triggerRef = useRef(null);
   const burstTimer = useRef(null);
@@ -35,7 +37,7 @@ export default function KineticTitle({ text = 'Marcus Querol', paused = false })
     <button ref={triggerRef} className="kinetic-title__trigger" type="button" onClick={replay} onPointerMove={highlight} onPointerLeave={() => {
       triggerRef.current.style.setProperty('--letter-pointer-x', '50%');
       triggerRef.current.style.setProperty('--letter-pointer-y', '50%');
-    }} disabled={stopped} title="Passe o cursor, toque ou pressione Enter para iluminar as letras">
+    }} disabled={stopped} title={t.kinetic.title}>
       <span className="kinetic-title__accessible">{text}.</span>
       <span className="kinetic-title__visual" aria-hidden="true">
         <span className="kinetic-title__word">

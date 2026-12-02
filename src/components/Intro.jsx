@@ -2,10 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import PromptBar from './PromptBar';
+import { useI18n } from '../i18n';
 import './Intro.css';
 
 const storageKey = 'portfolio-intro-seen';
-const command = 'ir para o portfólio do Marcus';
 
 // Shown once per visit (browser session); a blocked storage just means it shows again.
 export function shouldShowIntro() {
@@ -13,6 +13,7 @@ export function shouldShowIntro() {
 }
 
 export default function Intro({ onDone }) {
+  const { t } = useI18n();
   const [busy, setBusy] = useState(false);
   const finished = useRef(false);
   const leaveTimer = useRef(null);
@@ -42,23 +43,23 @@ export default function Intro({ onDone }) {
     leaveTimer.current = setTimeout(finish, 700);
   }
 
-  return <motion.div className="intro" role="dialog" aria-modal="true" aria-label="Abertura do portfólio" onClick={finish}
+  return <motion.div className="intro" role="dialog" aria-modal="true" aria-label={t.intro.label} onClick={finish}
     initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.7, ease: [0.77, 0, 0.175, 1] } }}>
     <motion.div className="intro__stage" exit={{ scale: 1.12, y: -24, opacity: 0, filter: 'blur(8px)', transition: { duration: 0.6, ease: [0.77, 0, 0.175, 1] } }}>
       <motion.span className="intro__label" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-        <span className="intro__brand">m.</span> marcus querol · portfólio
+        <span className="intro__brand">m.</span> marcus querol · {t.intro.tag}
       </motion.span>
       <motion.div className="intro__bar" inert initial={{ opacity: 0, y: 14, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}>
         <PromptBar
-          placeholder="Pergunte qualquer coisa"
+          placeholder={t.intro.placeholder}
           sources={[]}
           commands={[]}
-          models={[{ key: 'marcus', name: 'Marcus Querol', tag: 'Portfólio' }]}
-          efforts={['Normal', 'Máximo']}
-          defaultEffort="Máximo"
+          models={[{ key: 'marcus', name: 'Marcus Querol', tag: t.intro.modelTag }]}
+          efforts={t.intro.efforts}
+          defaultEffort={t.intro.efforts[1]}
           busy={busy}
           onSend={sent}
-          autoType={{ text: command, delay: 700, speed: 60, pause: 380 }}
+          autoType={{ text: t.intro.command, delay: 700, speed: 60, pause: 380 }}
           background="#29262d"
           color="#f6f5f7"
           menuBackground="#36323a"
@@ -69,6 +70,6 @@ export default function Intro({ onDone }) {
         />
       </motion.div>
     </motion.div>
-    <button className="intro__skip" onClick={event => { event.stopPropagation(); finish(); }}>Pular intro <ArrowRight size={14} /></button>
+    <button className="intro__skip" onClick={event => { event.stopPropagation(); finish(); }}>{t.intro.skip} <ArrowRight size={14} /></button>
   </motion.div>;
 }

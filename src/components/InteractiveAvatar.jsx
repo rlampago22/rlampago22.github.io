@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useAnimate, useSpring } from 'motion/react';
 import './InteractiveAvatar.css';
+import { useI18n } from '../i18n';
 
 const spring = { stiffness: 125, damping: 19, mass: 0.8 };
 const clamp = value => Math.max(-1, Math.min(1, value));
@@ -17,6 +18,7 @@ const pct = (value, total) => `${(value / total) * 100}%`;
 // The supplied portrait is a transparent image. Nested transforms give it
 // depth and a responsive greeting without pretending it is a rigged model.
 export default function InteractiveAvatar({ src, eyes, paused = false, onRequestMotion, alt = 'Retrato de Marcus Querol com boina bordô' }) {
+  const { t } = useI18n();
   const stopped = Boolean(paused);
   const stageRef = useRef(null);
   const greetingTimer = useRef(null);
@@ -129,7 +131,7 @@ export default function InteractiveAvatar({ src, eyes, paused = false, onRequest
     <div className="portrait-halo" aria-hidden="true" />
     <div className="portrait-float interactive-avatar__float">
       <motion.div className="interactive-avatar__tilt" style={{ rotateX, rotateY, x, y }}>
-        <button className="interactive-avatar__portrait-button" onClick={interact} disabled={stopped && !onRequestMotion} aria-label="Acenar com o avatar de Marcus" title={stopped ? 'Toque para ativar as animações' : 'Clique ou toque para acenar'}>
+        <button className="interactive-avatar__portrait-button" onClick={interact} disabled={stopped && !onRequestMotion} aria-label={t.avatar.wave} title={stopped ? t.avatar.pausedTitle : t.avatar.title}>
           <div ref={reactionScope} className="interactive-avatar__reaction">
             <img ref={imageRef} className="portrait" src={src} alt={alt} fetchPriority="high" width="1254" height="1254" draggable="false" />
             {eyes && Object.entries(EYES).map(([side, { eye, iris }]) => <span key={side} className="avatar-eye" aria-hidden="true" style={{ left: pct(eye[0], PORTRAIT), top: pct(eye[1], PORTRAIT), width: pct(eye[2], PORTRAIT), height: pct(eye[3], PORTRAIT), WebkitMaskImage: `url(${eyes[side].eye})`, maskImage: `url(${eyes[side].eye})` }}>
@@ -141,9 +143,9 @@ export default function InteractiveAvatar({ src, eyes, paused = false, onRequest
       </motion.div>
     </div>
     <div className="portrait-shadow" aria-hidden="true" />
-    <span className="interactive-avatar__greeting" aria-hidden="true">olá! <span>👋</span></span>
+    <span className="interactive-avatar__greeting" aria-hidden="true">{t.avatar.hello} <span>👋</span></span>
     <div className="interactive-avatar__controls">
-      <span className="interactive-avatar__hint">{stopped ? 'pausado · toque para retomar' : 'animação automática · mova o cursor'}</span>
+      <span className="interactive-avatar__hint">{stopped ? t.avatar.pausedHint : t.avatar.hint}</span>
     </div>
   </div>;
 }
