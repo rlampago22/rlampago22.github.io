@@ -17,12 +17,13 @@ O AprovaAI tem uma página própria de estudo de caso em `projetos/aprovaai/` (e
 ## Conteúdo e edição
 
 - Idiomas: `src/i18n/`. `pt.js` tem os textos da interface em português e `src/data.js` continua sendo a fonte do conteúdo longo; `en.js`, `es.js`, `fr.js` e `zh.js` trazem a interface traduzida e, em `content`, as traduções do conteúdo por id. O idioma vem de `?lang=xx` no link, depois da última escolha do visitante e por fim do idioma do navegador (inglês se nenhum bater). Ao trocar pelo botão, o link na barra de endereço passa a abrir naquele idioma. Ao editar um texto em `data.js`, atualize também as traduções. Para um idioma novo: copie `en.js`, traduza e registre em `LANGS` no `src/i18n/index.jsx`.
-- `src/data.js`: oito projetos (Subchefe, Handoff entre agentes, Sistema San Rafael, LifeOS, RPC Peixes, este orientado pelo Prof. Marcus Vinicius Morini Querol, AprovaAI, Segurança com IA e Usina Nuclear, estes dois últimos com o crédito das equipes), tecnologias, descrições, artigos, vídeos e contatos. O card "Handoff entre agentes" reúne o Antigravity Handoff e o Codex Handoff e mostra um botão para cada repositório (`repositories`); uma entrada com `icon: 'link'` vira um link comum, como o DOI do Zenodo no card "Segurança com IA". Em telas de duas colunas, o card da Usina se deita na linha inteira para a grade não deixar um card sozinho.
+- `src/data.js`: oito projetos, na ordem em que aparecem (Subchefe, AprovaAI, Segurança com IA, LifeOS, RPC Peixes, este orientado pelo Prof. Marcus Vinicius Morini Querol, Sistema San Rafael, Handoff entre agentes e Usina Nuclear; Segurança com IA e Usina com o crédito das equipes), tecnologias, descrições, artigos, vídeos e contatos. O card "Handoff entre agentes" reúne o Antigravity Handoff e o Codex Handoff e mostra um botão para cada repositório (`repositories`); uma entrada com `icon: 'link'` vira um link comum, como o DOI do Zenodo no card "Segurança com IA". Em telas de duas colunas, o card da Usina se deita na linha inteira para a grade não deixar um card sozinho; a ordem dos cards também foi pensada para fechar as linhas (destaques e o card largo ocupam duas colunas), então confira a grade em 3 e 2 colunas ao reordenar. `highlights` vira uma fileira de selos no card (números e provas, como "11 → 28 de 28 critérios"); no card com `image` eles aparecem sob a imagem.
 - `src/components/Reels.*`: seção "Ideias em vídeo" com cinco vídeos escolhidos por Marcus (quatro do @querol.ai, incluindo um recorte do primeiro ato de "A Mesa Vazia", e o reel do paraquedas da campanha do livro "A Vida Após a Morte") em celulares em leque. O vídeo da frente toca sem som quando a seção aparece e para com o botão de pausa do site; dá para trocar pelas setas, pelo teclado, arrastando ou clicando nos celulares laterais. Os MP4 (540p, até 1 Mbps, áudio AAC 64k) e as capas ficam em `public/assets/reels/`; textos em `reels` no `src/data.js` e nas traduções.
 - `src/App.jsx`: hero, fluxo demonstrativo de IA, apresentação, trajetória, terminal e contato.
 - `src/styles.css`: identidade visual e responsividade.
 - `src/components/`: componentes React Bits adaptados dos prompts fornecidos, com teclado e pausa controlada pelo site.
-- `public/assets/`: retrato otimizado em WebP e ícones SVG.
+- `public/assets/`: retrato otimizado em WebP, ícones SVG e `og.jpg`, a imagem que aparece quando o link é compartilhado. Ela sai de `scripts/og-card.html` com `node scripts/build-og-image.mjs` (Playwright; ver o comentário no script). As tags Open Graph e Twitter ficam no `index.html` e são estáticas, em português, porque os robôs de pré-visualização não rodam JavaScript.
+- `source-assets/marcus-3d.png`: retrato original em PNG (1,7 MB), fora de `public/` para não ir ao site; o site usa o WebP.
 - `src/components/InteractiveAvatar.*`: inclinação com suavização, reação ao clique/toque e pausa. Os olhos seguem o cursor: as íris são camadas separadas (`public/assets/eyes/`), recortadas no formato de cada olho e posicionadas sobre o retrato de 1254 px; o branco por baixo foi preenchido a partir da própria imagem. Se o retrato mudar, as camadas e as medidas em `EYES` precisam ser refeitas.
 - Logos de ChatGPT, Claude e Gemini no hero se afastam e crescem um pouco quando o cursor se aproxima (efeito em `src/App.jsx`).
 - `src/components/KineticTitle.*`: brilho e textura de código recortados dentro das letras.
@@ -32,7 +33,7 @@ O AprovaAI tem uma página própria de estudo de caso em `projetos/aprovaai/` (e
 - Atalhos para GitHub, Instagram, Lattes, ORCID, e-mail e WhatsApp ficam na base do hero (`socials` em `src/App.jsx`), além do contato no fim da página.
 - `src/components/Landings.*`: galeria com prints de duas demonstrações de landing pages feitas com IA: JAZEAN e Instituto Alegrete (`landings` em `src/data.js`, imagens em `public/assets/landings/`). Os sites originais ficam nas pastas de Marcus e não são publicados.
 - `src/components/Toolbox.*`: ferramentas por categoria e idiomas (`toolGroups` e `languages` em `src/data.js`).
-- A Pesquisa começa recolhida; o botão “Ver todas” abre a lista de publicações.
+- Na Pesquisa, as publicações com `featured: true` em `papers` (SBSC, ERBD e Springer) ficam sempre visíveis; o botão “Ver todas” abre as demais.
 - `src/components/Interests.*`: seção “Fora do código” (psicologia, pesca, esportes e música), cada uma com um vídeo do avatar em `public/assets/hobbies/` (MP4 720p sem áudio + JPG do primeiro quadro). A música também mostra o player compacto do Spotify com a playlist Vibez diferente.
 - `src/components/SubchefeDemo.*`: apresentação do aplicativo e demonstração em um iframe em formato de celular.
 - `public/demos/subchefe/`: interface web real do app, preparada a partir de uma cópia isolada, com registros fictícios em memória.
@@ -52,9 +53,10 @@ Foram mantidos os contatos, repositórios, formação, vínculos e publicações
 
 ## Próximos ajustes sugeridos
 
-1. Adicionar o link real do LinkedIn.
+1. Adicionar o link real do LinkedIn e um CV em PDF (botão no hero).
 2. Confirmar a coautoria no resumo sobre testagem rápida de ISTs da II Mostra PET-Saúde Digital antes de incluí-lo na Pesquisa.
-3. Adicionar capturas reais, demonstrações e resultados verificáveis nas pastas de projetos; completar o DOI/link do capítulo Springer.
+3. Adicionar capturas reais do LifeOS e da Usina Nuclear (os cards ainda mostram só a pasta); completar o DOI/link do capítulo Springer.
+4. Dar à página do AprovaAI (`projetos/aprovaai/index.html`) suas próprias tags Open Graph.
 
 ## Referências e créditos
 

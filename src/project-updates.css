@@ -27,3 +27,9 @@
 @media(max-width:600px){.project-card--usina-nuclear{grid-template-columns:.85fr 1.15fr;column-gap:16px;padding:17px 18px}.project-card--usina-nuclear .project-folder-stage{min-height:200px;margin-left:-39px;margin-right:-22px}}
 /* A card with its own page links straight to it, in the colour of that project. */
 .project-details--page{color:#1f7f71}.project-details--page:hover{color:#0f5f54}
+/* Highlights: the proof points of a card (numbers, "live", real client), tinted with the project's colour. */
+.project-highlights{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;padding:0}.project-highlights li{font:10.5px/1.2 var(--mono);color:color-mix(in oklab,var(--highlight-tint) 70%,var(--ink,#2f2a34));background:color-mix(in srgb,var(--highlight-tint) 11%,transparent);border:1px solid color-mix(in srgb,var(--highlight-tint) 32%,transparent);border-radius:100px;padding:5px 10px}
+:root[data-theme="dark"] .project-highlights li{color:color-mix(in oklab,var(--highlight-tint) 45%,#ece8ef);background:color-mix(in srgb,var(--highlight-tint) 16%,transparent)}
+@media(max-width:600px){.project-highlights li{font-size:9.5px}}
+/* Featured papers stay open; the rest unfold right below them. */
+.paper-list--more{border-top:0;margin-top:0}

@@ -22,7 +22,7 @@ export default {
   intro: { label: '作品集开场', tag: '作品集', command: '前往 Marcus 的作品集', placeholder: '随便问点什么', modelTag: '作品集', efforts: ['标准', '极致'], skip: '跳过开场' },
   about: {
     fileName: 'about-me.md', label: '代码背后的人', title: '以好奇心\n为起点。', journeyLink: '我的历程',
-    file: '简要档案', photoAlt: 'Marcus Querol 的照片', subtitle: '20 岁 · 学生、研究者与开发者',
+    file: '简要档案', photoAlt: 'Marcus Querol 的照片', subtitle: '学生、研究者与开发者',
     graduation: '学业完成度', graduationAria: '学业进度',
   },
   projects: {
@@ -132,7 +132,7 @@ export default {
     notFound: command => `未找到命令：${command}。请输入 help。`, local: '本地项目，无公开仓库',
     names: { help: 'help', whoami: 'whoami', projects: 'projects', research: 'research', ai: 'ai', stack: 'stack', contact: 'contact', clear: 'clear' },
     help: names => `命令：${names.join(' · ')}`,
-    whoami: 'Marcus Querol Jr. · 20 岁，来自巴西 Uruguaiana。就读于 UNIPAMPA（Alegrete/RS）软件工程专业。关注 AI、心理学、数字健康和 AI 智能体工具。',
+    whoami: 'Marcus Querol Jr. · 来自巴西 Uruguaiana。就读于 UNIPAMPA（Alegrete/RS）软件工程专业。关注 AI、心理学、数字健康和 AI 智能体工具。',
     research: 'App SAE（SBSC 2026）· 实时推荐（ERBD 2026）· 面向老年人的软件工程与数字健康（Springer）· RPC Peixes 与 VER-SUS（SIEPE 2026）· 第二届 PET-Saúde Digital 展示会报告。完整列表见“研究”部分。',
     ai: '跨 Codex、Claude、Gemini 与 Antigravity 的编排。保留上下文、记录决策，并在工具之间保持连续。',
   },
@@ -146,7 +146,7 @@ export default {
   footer: { tagline: '灵感涌动。', top: '回到顶部' },
 
   content: {
-    aboutText: '我是 Marcus Querol，来自巴西 Uruguaiana，今年 20 岁，正在 UNIPAMPA（巴西潘帕联邦大学）Alegrete 校区攻读软件工程，目前已完成约一半学业。我已有系统开发、流程自动化和需求工程方面的经验，涵盖学术项目、推广项目以及一位真实客户。我对人工智能和心理学感兴趣，希望把两者结合起来，做出帮助人们养成更好习惯、更有意识地使用技术的技术产品。这也是我寻找下一个机会的方向。',
+    aboutText: '我是 Marcus Querol，来自巴西 Uruguaiana，正在 UNIPAMPA（巴西潘帕联邦大学）Alegrete 校区攻读软件工程，目前已完成约一半学业。我已有系统开发、流程自动化和需求工程方面的经验，涵盖学术项目、推广项目以及一位真实客户。我对人工智能和心理学感兴趣，希望把两者结合起来，做出帮助人们养成更好习惯、更有意识地使用技术的技术产品。这也是我寻找下一个机会的方向。',
     aboutFacts: {
       origem: { label: '来自', value: '巴西 RS 州 Uruguaiana · 现居 Alegrete' },
       curso: { label: '专业', value: '软件工程 · UNIPAMPA Alegrete 校区（夜间班）' },
@@ -173,6 +173,7 @@ export default {
         description: '用一个简单的应用理清小区财务。',
         detail: '为一栋住宅楼的财务日常打造的系统，已交付真实客户（Edifício San Rafael，2025 年 11–12 月）：物业费分摊、付款、欠费跟踪、现金流、可筛选的仪表盘，以及导出 PDF 和 CSV 报表。需求是与客户一起收集的。',
         flow: ['录入', '现金流', '报表'],
+        highlights: ['真实客户', 'PDF 与 CSV 报表'],
       },
       'life-os': {
         short: '我的一天，一块仪表盘。', label: '个人仪表盘',
@@ -194,6 +195,7 @@ export default {
         description: '面向巴西公职考试的学习应用：1337 道题目，每天一份新的学习计划，每个选项都有解析。',
         detail: '为 IFFar 行政助理（Assistente em Administração）考试（Edital 406/2026，考试机构 Fundatec）开发的学习应用，借助 AI 辅助编程完成。它整理考纲中的 55 个知识点，根据学员的精力和可用时间安排每天的学习计划，并为 1337 道题目中的每个选项提供解析，其中 633 道来自历年官方真题。应用完全在浏览器中运行，无需注册。支持账号和多个考试的版本正在开发中。',
         flow: ['考纲', '每日计划', '题目解析'],
+        highlights: ['已上线', '1,337 道题', '633 道真题'],
       },
       'seguranca-ia': {
         title: 'AI 与安全',
@@ -202,6 +204,7 @@ export default {
         description: '一个让编程智能体按风险程度保护应用的 skill，以及一项关于提示词如何影响 LLM 漏洞检测的实验。',
         detail: '围绕同一个问题的两项工作：在代码安全上，我们能信任 AI 吗？第一项是 contextual-security，一个基于 OWASP ASVS 5.0 的编程智能体 skill。它会识别应用类型，选择防护级别（N1 到 N3），只应用与之相关的规则，并在智能体宣布完成之前用脚本检查结果。在 Antigravity 上的测试中，生成的应用在 28 项安全标准中的达标数从 11 项提高到 28 项。第二项是软件验证与确认课程中的一项对照实验，与 Gabriel Martinez、Kaique Schio、Luan Martins、Pedro Ayres 和 Vinicius Gonçalves 合作完成：GPT-4.1-mini 使用四种提示策略，对 OWASP Benchmark 中的 120 个 Java 案例各分析五次。模型几乎发现了所有漏洞，但误报很多。思维链（Chain-of-Thought）的 F1 最高（0.848），但在重复运行中也最不稳定。代码、提示词和模型回答都收录在 Zenodo 存档的复现包中。',
         flow: ['应用画像', 'ASVS 规则', '最终检查'],
+        highlights: ['安全标准 11 → 28 / 28', 'CoT 的 F1 为 0.848', '可复现 · Zenodo'],
       },
       'usina-nuclear': {
         title: '核电站监控',

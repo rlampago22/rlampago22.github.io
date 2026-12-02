@@ -10,19 +10,23 @@ export const projects = [
     repository: null, demo: '#subchefe', featured: true,
   },
   {
-    id: 'agent-handoff', title: 'Handoff entre agentes', short: 'Troca a ferramenta, fica o contexto.',
-    category: 'Agentes de IA', color: '#a49acb', label: 'CONTINUIDADE ENTRE IAS',
-    description: 'Duas pontes que levam o contexto de uma sessão de IA para outra: do Antigravity para o Codex e do Codex para Claude ou Gemini.',
-    detail: 'Quando um agente para no meio do trabalho, recomeçar em outro costuma significar explicar tudo de novo. Criei duas pontes para isso. O Antigravity Handoff reúne objetivos, conversas recentes, estado do Git e artefatos em um documento Markdown pronto para o Codex. O Codex Handoff lê as sessões do Codex com Python e SQLite e organiza a passagem de trabalho para Claude, Gemini ou Cursor. Nos dois casos, a próxima ferramenta começa de onde a anterior parou.',
-    stack: ['Python', 'SQLite', 'PowerShell'], flow: ['Antigravity / Codex', 'handoff.md', 'Claude / Gemini'],
-    repositories: [{ name: 'antigravity-handoff', url: 'https://github.com/rlampago22/antigravity-handoff' }, { name: 'codex-handoff', url: 'https://github.com/rlampago22/codex-handoff' }],
+    id: 'aprovaai', title: 'AprovaAI', short: 'Estudo para concurso, no ritmo de cada um.',
+    category: 'Aplicações', color: '#2f9e8c', label: 'PRODUTO · NO AR',
+    description: 'App de estudos para concurso público: 1.337 questões, um roteiro novo a cada dia e a explicação de cada alternativa.',
+    detail: 'App de estudos para o concurso de Assistente em Administração do IFFar (Edital 406/2026, banca Fundatec), desenvolvido com programação assistida por IA. Organiza os 55 tópicos do edital, monta o roteiro de cada dia a partir da energia e do tempo disponível e explica cada alternativa das 1.337 questões, 633 delas de provas oficiais. Roda inteiro no navegador, sem cadastro. Uma versão com contas e vários editais está em desenvolvimento.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vitest'], flow: ['Edital', 'Roteiro do dia', 'Questões explicadas'],
+    highlights: ['No ar', '1.337 questões', '633 de provas oficiais'],
+    page: 'projetos/aprovaai/', live: 'https://rlampago22.github.io/aprovaai/',
+    repositories: [{ name: 'aprovaai', url: 'https://github.com/rlampago22/aprovaai' }],
   },
   {
-    id: 'SISTEMA-SAN-RAFAEL', title: 'Sistema San Rafael', short: 'Gestão que simplifica a rotina.',
-    category: 'Aplicações', color: '#819ab7', label: 'SOFTWARE APLICADO',
-    description: 'Finanças condominiais organizadas em uma aplicação simples.',
-    detail: 'Sistema para a rotina financeira de um condomínio, entregue para um cliente real (Edifício San Rafael, nov.–dez. 2025): rateio, pagamentos, acompanhamento de inadimplência, fluxo de caixa, dashboard com filtros e exportação de relatórios em PDF e CSV. Os requisitos foram levantados junto ao cliente.',
-    stack: ['Python', 'Streamlit'], flow: ['Lançamentos', 'Fluxo de caixa', 'Relatórios'],
+    id: 'seguranca-ia', title: 'Segurança com IA', short: 'Código gerado por IA, protegido na medida do risco.',
+    category: 'Agentes de IA', color: '#b07285', label: 'PESQUISA · SEGURANÇA',
+    description: 'Uma skill que leva agentes de código a proteger o app na medida do risco e um experimento sobre como o prompt muda a detecção de vulnerabilidades por um LLM.',
+    detail: 'Duas frentes para a mesma pergunta: dá para confiar na IA quando o assunto é a segurança do código? A primeira é a contextual-security, uma skill para agentes de código baseada no OWASP ASVS 5.0. Ela identifica o tipo de app, escolhe o nível de proteção (N1 a N3), aplica só as regras que valem para ele e confere o resultado com um script antes de o agente dizer que terminou. Nos testes com o Antigravity, os apps gerados passaram de 11 para 28 dos 28 critérios de segurança avaliados. A segunda é um experimento controlado da disciplina de Verificação e Validação, feito com Gabriel Martinez, Kaique Schio, Luan Martins, Pedro Ayres e Vinicius Gonçalves: o GPT-4.1-mini analisou 120 casos em Java do OWASP Benchmark, cinco vezes cada, com quatro estratégias de prompt. O modelo encontrou quase todas as falhas, mas gerou muitos alarmes falsos. O Chain-of-Thought teve o melhor F1 (0,848) e também foi o menos estável entre as repetições. Código, prompts e respostas estão no pacote de replicação arquivado no Zenodo.',
+    stack: ['OWASP ASVS', 'Python', 'Agent Skills', 'Azure OpenAI'], flow: ['Perfil do app', 'Regras do ASVS', 'Checagem final'],
+    highlights: ['11 → 28 de 28 critérios', 'F1 0,848 com CoT', 'Replicável · Zenodo'],
+    repositories: [{ name: 'vv-llm-vulnerabilidades', url: 'https://github.com/rlampago22/vv-llm-vulnerabilidades' }, { name: 'Zenodo · DOI', url: 'https://doi.org/10.5281/zenodo.24454531', icon: 'link' }],
   },
   {
     id: 'life-os', title: 'LifeOS', short: 'Meu dia em um só painel.',
@@ -43,21 +47,20 @@ export const projects = [
     repository: null, wide: true,
   },
   {
-    id: 'aprovaai', title: 'AprovaAI', short: 'Estudo para concurso, no ritmo de cada um.',
-    category: 'Aplicações', color: '#2f9e8c', label: 'PRODUTO · NO AR',
-    description: 'App de estudos para concurso público: 1.337 questões, um roteiro novo a cada dia e a explicação de cada alternativa.',
-    detail: 'App de estudos para o concurso de Assistente em Administração do IFFar (Edital 406/2026, banca Fundatec), desenvolvido com programação assistida por IA. Organiza os 55 tópicos do edital, monta o roteiro de cada dia a partir da energia e do tempo disponível e explica cada alternativa das 1.337 questões, 633 delas de provas oficiais. Roda inteiro no navegador, sem cadastro. Uma versão com contas e vários editais está em desenvolvimento.',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vitest'], flow: ['Edital', 'Roteiro do dia', 'Questões explicadas'],
-    page: 'projetos/aprovaai/', live: 'https://rlampago22.github.io/aprovaai/',
-    repositories: [{ name: 'aprovaai', url: 'https://github.com/rlampago22/aprovaai' }],
+    id: 'SISTEMA-SAN-RAFAEL', title: 'Sistema San Rafael', short: 'Gestão que simplifica a rotina.',
+    category: 'Aplicações', color: '#819ab7', label: 'SOFTWARE APLICADO',
+    description: 'Finanças condominiais organizadas em uma aplicação simples.',
+    detail: 'Sistema para a rotina financeira de um condomínio, entregue para um cliente real (Edifício San Rafael, nov.–dez. 2025): rateio, pagamentos, acompanhamento de inadimplência, fluxo de caixa, dashboard com filtros e exportação de relatórios em PDF e CSV. Os requisitos foram levantados junto ao cliente.',
+    stack: ['Python', 'Streamlit'], flow: ['Lançamentos', 'Fluxo de caixa', 'Relatórios'],
+    highlights: ['Cliente real', 'Relatórios em PDF e CSV'],
   },
   {
-    id: 'seguranca-ia', title: 'Segurança com IA', short: 'Código gerado por IA, protegido na medida do risco.',
-    category: 'Agentes de IA', color: '#b07285', label: 'PESQUISA · SEGURANÇA',
-    description: 'Uma skill que leva agentes de código a proteger o app na medida do risco e um experimento sobre como o prompt muda a detecção de vulnerabilidades por um LLM.',
-    detail: 'Duas frentes para a mesma pergunta: dá para confiar na IA quando o assunto é a segurança do código? A primeira é a contextual-security, uma skill para agentes de código baseada no OWASP ASVS 5.0. Ela identifica o tipo de app, escolhe o nível de proteção (N1 a N3), aplica só as regras que valem para ele e confere o resultado com um script antes de o agente dizer que terminou. Nos testes com o Antigravity, os apps gerados passaram de 11 para 28 dos 28 critérios de segurança avaliados. A segunda é um experimento controlado da disciplina de Verificação e Validação, feito com Gabriel Martinez, Kaique Schio, Luan Martins, Pedro Ayres e Vinicius Gonçalves: o GPT-4.1-mini analisou 120 casos em Java do OWASP Benchmark, cinco vezes cada, com quatro estratégias de prompt. O modelo encontrou quase todas as falhas, mas gerou muitos alarmes falsos. O Chain-of-Thought teve o melhor F1 (0,848) e também foi o menos estável entre as repetições. Código, prompts e respostas estão no pacote de replicação arquivado no Zenodo.',
-    stack: ['OWASP ASVS', 'Python', 'Agent Skills', 'Azure OpenAI'], flow: ['Perfil do app', 'Regras do ASVS', 'Checagem final'],
-    repositories: [{ name: 'vv-llm-vulnerabilidades', url: 'https://github.com/rlampago22/vv-llm-vulnerabilidades' }, { name: 'Zenodo · DOI', url: 'https://doi.org/10.5281/zenodo.24454531', icon: 'link' }],
+    id: 'agent-handoff', title: 'Handoff entre agentes', short: 'Troca a ferramenta, fica o contexto.',
+    category: 'Agentes de IA', color: '#a49acb', label: 'CONTINUIDADE ENTRE IAS',
+    description: 'Duas pontes que levam o contexto de uma sessão de IA para outra: do Antigravity para o Codex e do Codex para Claude ou Gemini.',
+    detail: 'Quando um agente para no meio do trabalho, recomeçar em outro costuma significar explicar tudo de novo. Criei duas pontes para isso. O Antigravity Handoff reúne objetivos, conversas recentes, estado do Git e artefatos em um documento Markdown pronto para o Codex. O Codex Handoff lê as sessões do Codex com Python e SQLite e organiza a passagem de trabalho para Claude, Gemini ou Cursor. Nos dois casos, a próxima ferramenta começa de onde a anterior parou.',
+    stack: ['Python', 'SQLite', 'PowerShell'], flow: ['Antigravity / Codex', 'handoff.md', 'Claude / Gemini'],
+    repositories: [{ name: 'antigravity-handoff', url: 'https://github.com/rlampago22/antigravity-handoff' }, { name: 'codex-handoff', url: 'https://github.com/rlampago22/codex-handoff' }],
   },
   {
     id: 'usina-nuclear', title: 'Usina Nuclear', short: 'Supervisão em tempo real, com trilha de auditoria.',
@@ -70,9 +73,9 @@ export const projects = [
 ];
 
 export const papers = [
-  { label: 'SBSC · 2026', role: 'Primeiro autor', title: 'App SAE: Uma Tecnologia Social Voltada à Adesão Medicamentosa no Serviço de Atenção Especializada', url: 'https://sol.sbc.org.br/index.php/sbsc/article/view/42950', topic: 'Saúde Digital · artigo completo' },
-  { label: 'ERBD · 2026', role: 'Coautor', title: 'Sistema de Recomendação em Tempo Real via Processamento de Fluxo sobre Bancos de Dados Distribuídos', url: 'https://sol.sbc.org.br/index.php/erbd/article/view/43874', topic: 'Dados & sistemas · artigo completo' },
-  { label: 'SPRINGER · 2026', role: 'Coautor', title: 'Contributions of Software Engineering to Digital Health in Brazil for Older Adults', url: 'https://doi.org/10.1007/978-3-032-23747-7', topic: 'Saúde Digital · capítulo em Gerontechnology VII (IWoG 2025, Évora)' },
+  { label: 'SBSC · 2026', role: 'Primeiro autor', title: 'App SAE: Uma Tecnologia Social Voltada à Adesão Medicamentosa no Serviço de Atenção Especializada', url: 'https://sol.sbc.org.br/index.php/sbsc/article/view/42950', topic: 'Saúde Digital · artigo completo', featured: true },
+  { label: 'ERBD · 2026', role: 'Coautor', title: 'Sistema de Recomendação em Tempo Real via Processamento de Fluxo sobre Bancos de Dados Distribuídos', url: 'https://sol.sbc.org.br/index.php/erbd/article/view/43874', topic: 'Dados & sistemas · artigo completo', featured: true },
+  { label: 'SPRINGER · 2026', role: 'Coautor', title: 'Contributions of Software Engineering to Digital Health in Brazil for Older Adults', url: 'https://doi.org/10.1007/978-3-032-23747-7', topic: 'Saúde Digital · capítulo em Gerontechnology VII (IWoG 2025, Évora)', featured: true },
   { label: 'SIEPE · 2026', role: 'Primeiro autor', title: 'Desenvolvimento de Software para Análise da Relação Peso-Comprimento em Peixes', topic: 'Software científico · resumo (RPC Peixes)' },
   { label: 'SIEPE · 2026', role: 'Coautor', title: 'Relação Peso-Comprimento de Prochilodus lineatus na Barragem Sanchurí, Bioma Pampa', url: 'https://periodicos.unipampa.edu.br/index.php/SIEPE/article/view/123331', topic: 'Ictiologia · Anais do 18º SIEPE (Pesquisa), com análise no RPC Peixes' },
   { label: 'SIEPE · 2026', role: 'Primeiro autor', title: 'Dimensão Cultural no Cuidado em Saúde: Relato de Experiência no VER-SUS', url: 'https://periodicos.unipampa.edu.br/index.php/SIEPE/article/view/123838', topic: 'Saúde coletiva · Anais do 18º SIEPE (Cultura)' },
@@ -117,7 +120,7 @@ export const orcid = 'https://orcid.org/0009-0005-9192-0121';
 export const lattes = 'https://lattes.cnpq.br/5322341445729243';
 export const graduationProgress = 50;
 
-export const aboutText = 'Sou o Marcus Querol, natural de Uruguaiana, tenho 20 anos e estou na metade da graduação em Engenharia de Software na UNIPAMPA, Campus Alegrete. Já tenho experiência com desenvolvimento de sistemas, automação de processos e engenharia de requisitos, em projetos acadêmicos, de extensão e com cliente real. Me interesso por inteligência artificial e por psicologia e quero unir as duas em tecnologia que ajude a criar hábitos melhores e a usar a própria tecnologia com mais consciência. É nessas áreas que busco minha próxima oportunidade.';
+export const aboutText = 'Sou o Marcus Querol, natural de Uruguaiana, e estou na metade da graduação em Engenharia de Software na UNIPAMPA, Campus Alegrete. Já tenho experiência com desenvolvimento de sistemas, automação de processos e engenharia de requisitos, em projetos acadêmicos, de extensão e com cliente real. Me interesso por inteligência artificial e por psicologia e quero unir as duas em tecnologia que ajude a criar hábitos melhores e a usar a própria tecnologia com mais consciência. É nessas áreas que busco minha próxima oportunidade.';
 
 export const aboutFacts = [
   { id: 'origem', label: 'Origem', value: 'Uruguaiana, RS · hoje em Alegrete' },

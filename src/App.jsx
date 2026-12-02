@@ -106,19 +106,27 @@ function Playground({ paused }) {
   </section>;
 }
 
-// Starts collapsed so visitors choose whether to open the full list of publications.
+function Paper({ paper }) {
+  const { t } = useI18n();
+  return <article className="paper"><div className="paper-meta"><span>{paper.label}</span><small>{paper.role}</small></div><div className="paper-title"><h3>{paper.url ? <a href={paper.url} target="_blank" rel="noreferrer">{paper.title}</a> : paper.title}</h3><span>{paper.topic}</span></div>{paper.url ? <a className="paper-link" href={paper.url} target="_blank" rel="noreferrer" aria-label={t.research.read(paper.title)}><ArrowUpRight size={23} /></a> : <span className="paper-publisher">{paper.kind || t.research.abstract}</span>}</article>;
+}
+
+// The featured papers (`featured` in src/data.js) stay visible; the rest open with the button.
 function Publications() {
   const { t, content: { papers } } = useI18n();
   const [open, setOpen] = useState(false);
   const venues = [...new Set(papers.map(paper => paper.label.split(' · ')[0]))];
+  const featured = papers.filter(paper => paper.featured);
+  const others = papers.filter(paper => !paper.featured);
   return <div className="publications">
     <button className="publications-toggle" aria-expanded={open} aria-controls="paper-list" onClick={() => setOpen(value => !value)}>
       <span className="publications-count"><b>{String(papers.length).padStart(2, '0')}</b> {t.research.count}</span>
       <span className="publications-venues">{venues.map(venue => <i key={venue}>{venue}</i>)}</span>
       <span className="publications-action">{open ? t.research.collapse : t.research.expand} {open ? <Minus size={16} /> : <Plus size={16} />}</span>
     </button>
-    <AnimatePresence initial={false}>{open && <motion.div id="paper-list" className="paper-list" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }} style={{ overflow: 'hidden' }}>
-      {papers.map(paper => <article className="paper" key={paper.title}><div className="paper-meta"><span>{paper.label}</span><small>{paper.role}</small></div><div className="paper-title"><h3>{paper.url ? <a href={paper.url} target="_blank" rel="noreferrer">{paper.title}</a> : paper.title}</h3><span>{paper.topic}</span></div>{paper.url ? <a className="paper-link" href={paper.url} target="_blank" rel="noreferrer" aria-label={t.research.read(paper.title)}><ArrowUpRight size={23} /></a> : <span className="paper-publisher">{paper.kind || t.research.abstract}</span>}</article>)}
+    {featured.length > 0 && <div className="paper-list paper-list--featured">{featured.map(paper => <Paper key={paper.title} paper={paper} />)}</div>}
+    <AnimatePresence initial={false}>{open && <motion.div id="paper-list" className={featured.length ? 'paper-list paper-list--more' : 'paper-list'} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }} style={{ overflow: 'hidden' }}>
+      {others.map(paper => <Paper key={paper.title} paper={paper} />)}
     </motion.div>}</AnimatePresence>
   </div>;
 }
@@ -264,7 +272,7 @@ export default function App() {
         <div className="projects-toolbar"><span className="projects-count"><b>{String(projects.length).padStart(2, '0')}</b> {t.projects.count}</span><span className="folder-hint">{t.projects.hint} <ArrowDown size={14} /></span></div>
         <div className="project-grid">{projects.map(project => <article className={`project-card project-card--${project.id}${project.featured ? ' project-card--featured' : ''}${project.wide ? ' project-card--wide' : ''}`} key={project.id}>
           {project.image ? <figure className="project-figure"><img src={asset(project.image)} alt={project.imageAlt} width="1400" height="862" loading="lazy" /><figcaption>{project.highlights.map(item => <span key={item}>{item}</span>)}</figcaption></figure> : <div className="project-folder-stage" style={{ '--folder-tint': project.color }}><Folder layout={compactFolders ? 'stack' : 'spread'} label={project.label} color={project.color} theme="light" size={0.94} items={[{ title: project.flow[0], description: t.projects.start }, { title: project.flow[1], description: project.short }, { title: project.flow[2], description: project.stack.join(' · ') }]} draggable={false} zoomOnClick={true} intro={false} pauseMotion={paused} /></div>}
-          <div className="project-category">{project.label}<span className="project-dot" /></div><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{project.stack.slice(0, 2).map(tag => <span key={tag}>{tag}</span>)}</div>{project.page
+          <div className="project-category">{project.label}<span className="project-dot" /></div><h3>{project.title}</h3><p>{project.description}</p>{!project.image && project.highlights && <ul className="project-highlights" style={{ '--highlight-tint': project.color }}>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>}<div className="tags">{project.stack.slice(0, 2).map(tag => <span key={tag}>{tag}</span>)}</div>{project.page
             ? <a className="project-details project-details--page" href={`${import.meta.env.BASE_URL}${project.page}?lang=${lang}`}>{t.projects.caseStudy} <ArrowUpRight size={17} /></a>
             : <button className="project-details" onClick={() => setSelectedProject(project)} aria-label={t.projects.detailsAria(project.title)}>{t.projects.details} <ArrowUpRight size={17} /></button>}
         </article>)}</div>

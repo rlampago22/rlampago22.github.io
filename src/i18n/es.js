@@ -22,7 +22,7 @@ export default {
   intro: { label: 'Apertura del portafolio', tag: 'portafolio', command: 'ir al portafolio de Marcus', placeholder: 'Pregunta lo que quieras', modelTag: 'Portafolio', efforts: ['Normal', 'Máximo'], skip: 'Saltar intro' },
   about: {
     fileName: 'sobre-mi.md', label: 'EL HUMANO DETRÁS DEL CÓDIGO', title: 'La curiosidad como\npunto de partida.', journeyLink: 'Mi trayectoria',
-    file: 'Ficha resumida', photoAlt: 'Foto de Marcus Querol', subtitle: '20 años · estudiante, investigador y desarrollador',
+    file: 'Ficha resumida', photoAlt: 'Foto de Marcus Querol', subtitle: 'Estudiante, investigador y desarrollador',
     graduation: 'Carrera completada', graduationAria: 'Progreso de la carrera',
   },
   projects: {
@@ -133,7 +133,7 @@ export default {
     // Command names a visitor types in this language; the English ones always work too.
     names: { help: 'help', whoami: 'whoami', projects: 'proyectos', research: 'investigacion', ai: 'ia', stack: 'stack', contact: 'contacto', clear: 'clear' },
     help: names => `Comandos: ${names.join(' · ')}`,
-    whoami: 'Marcus Querol Jr. · 20 años, de Uruguaiana, Brasil. Ingeniería de Software en la UNIPAMPA, Alegrete/RS. IA, psicología, Salud Digital y herramientas para agentes de IA.',
+    whoami: 'Marcus Querol Jr. · de Uruguaiana, Brasil. Ingeniería de Software en la UNIPAMPA, Alegrete/RS. IA, psicología, Salud Digital y herramientas para agentes de IA.',
     research: 'App SAE (SBSC 2026) · Recomendación en tiempo real (ERBD 2026) · Ingeniería de Software y Salud Digital para personas mayores (Springer) · RPC Peixes y VER-SUS (SIEPE 2026) · relatos en la II Muestra PET-Saúde Digital. Lista completa en la sección Investigación.',
     ai: 'Orquestación entre Codex, Claude, Gemini y Antigravity. Contexto preservado, decisiones registradas y continuidad entre herramientas.',
   },
@@ -147,7 +147,7 @@ export default {
   footer: { tagline: 'Ideas en movimiento.', top: 'Volver arriba' },
 
   content: {
-    aboutText: 'Soy Marcus Querol, de Uruguaiana, Brasil. Tengo 20 años y estoy a mitad de la carrera de Ingeniería de Software en la UNIPAMPA (Universidad Federal del Pampa), campus Alegrete. Ya tengo experiencia en desarrollo de sistemas, automatización de procesos e ingeniería de requisitos, en proyectos académicos, de extensión y con un cliente real. Me interesan la inteligencia artificial y la psicología, y quiero unirlas en tecnología que ayude a las personas a construir mejores hábitos y a usar la propia tecnología de forma más consciente. Ahí es donde busco mi próxima oportunidad.',
+    aboutText: 'Soy Marcus Querol, de Uruguaiana, Brasil. Estoy a mitad de la carrera de Ingeniería de Software en la UNIPAMPA (Universidad Federal del Pampa), campus Alegrete. Ya tengo experiencia en desarrollo de sistemas, automatización de procesos e ingeniería de requisitos, en proyectos académicos, de extensión y con un cliente real. Me interesan la inteligencia artificial y la psicología, y quiero unirlas en tecnología que ayude a las personas a construir mejores hábitos y a usar la propia tecnología de forma más consciente. Ahí es donde busco mi próxima oportunidad.',
     aboutFacts: {
       origem: { label: 'Origen', value: 'Uruguaiana, RS, Brasil · ahora en Alegrete' },
       curso: { label: 'Carrera', value: 'Ingeniería de Software · UNIPAMPA, campus Alegrete (nocturno)' },
@@ -174,6 +174,7 @@ export default {
         description: 'Las finanzas de un condominio organizadas en una aplicación sencilla.',
         detail: 'Un sistema para la rutina financiera de un edificio residencial, entregado a un cliente real (Edifício San Rafael, nov–dic 2025): prorrateo de gastos comunes, pagos, control de morosidad, flujo de caja, un panel con filtros y exportación de informes a PDF y CSV. Los requisitos se levantaron junto con el cliente.',
         flow: ['Ingresos', 'Flujo de caja', 'Informes'],
+        highlights: ['Cliente real', 'Informes en PDF y CSV'],
       },
       'life-os': {
         short: 'Mi día en un solo panel.', label: 'PANEL PERSONAL',
@@ -195,6 +196,7 @@ export default {
         description: 'App de estudio para un concurso público brasileño: 1.337 preguntas, un plan nuevo cada día y la explicación de cada alternativa.',
         detail: 'App de estudio para el concurso de Assistente em Administração del IFFar (Edital 406/2026, entidad examinadora Fundatec), desarrollada con programación asistida por IA. Organiza los 55 temas de la convocatoria, arma el plan de cada día según la energía y el tiempo disponible y explica cada alternativa de sus 1.337 preguntas, 633 de ellas de exámenes oficiales. Funciona entera en el navegador, sin registro. Una versión con cuentas y varias convocatorias está en desarrollo.',
         flow: ['Convocatoria', 'Plan del día', 'Preguntas explicadas'],
+        highlights: ['En línea', '1.337 preguntas', '633 de exámenes oficiales'],
       },
       'seguranca-ia': {
         title: 'Seguridad con IA',
@@ -203,6 +205,7 @@ export default {
         description: 'Una skill que lleva a los agentes de código a proteger la app según su riesgo y un experimento sobre cómo el prompt cambia la detección de vulnerabilidades de un LLM.',
         detail: 'Dos frentes para la misma pregunta: ¿se puede confiar en la IA cuando se trata de la seguridad del código? La primera es contextual-security, una skill para agentes de código basada en el OWASP ASVS 5.0. Identifica el tipo de app, elige el nivel de protección (N1 a N3), aplica solo las reglas que le corresponden y comprueba el resultado con un script antes de que el agente diga que terminó. En las pruebas con Antigravity, las apps generadas pasaron de 11 a 28 de los 28 criterios de seguridad evaluados. La segunda es un experimento controlado de la asignatura de Verificación y Validación, hecho con Gabriel Martinez, Kaique Schio, Luan Martins, Pedro Ayres y Vinicius Gonçalves: GPT-4.1-mini analizó 120 casos en Java del OWASP Benchmark, cinco veces cada uno, con cuatro estrategias de prompt. El modelo encontró casi todas las fallas, pero generó muchas falsas alarmas. Chain-of-Thought obtuvo el mejor F1 (0,848) y también fue el menos estable entre repeticiones. El código, los prompts y las respuestas están en el paquete de replicación archivado en Zenodo.',
         flow: ['Perfil de la app', 'Reglas del ASVS', 'Comprobación final'],
+        highlights: ['11 → 28 de 28 criterios', 'F1 0,848 con CoT', 'Replicable · Zenodo'],
       },
       'usina-nuclear': {
         title: 'Central Nuclear',

@@ -22,7 +22,7 @@ export default {
   intro: { label: 'Abertura do portfólio', tag: 'portfólio', command: 'ir para o portfólio do Marcus', placeholder: 'Pergunte qualquer coisa', modelTag: 'Portfólio', efforts: ['Normal', 'Máximo'], skip: 'Pular intro' },
   about: {
     fileName: 'sobre-mim.md', label: 'O HUMANO POR TRÁS DO CÓDIGO', title: 'Curiosidade como\nponto de partida.', journeyLink: 'Minha trajetória',
-    file: 'Ficha resumida', photoAlt: 'Foto de Marcus Querol', subtitle: '20 anos · estudante, pesquisador e desenvolvedor',
+    file: 'Ficha resumida', photoAlt: 'Foto de Marcus Querol', subtitle: 'Estudante, pesquisador e desenvolvedor',
     graduation: 'Graduação concluída', graduationAria: 'Progresso da graduação',
   },
   projects: {
@@ -133,7 +133,7 @@ export default {
     // Command names a visitor types in this language; the English ones always work too.
     names: { help: 'help', whoami: 'whoami', projects: 'projetos', research: 'pesquisa', ai: 'ia', stack: 'stack', contact: 'contato', clear: 'clear' },
     help: names => `Comandos: ${names.join(' · ')}`,
-    whoami: 'Marcus Querol Jr. · 20 anos, natural de Uruguaiana. Engenharia de Software na UNIPAMPA, Alegrete/RS. IA, psicologia, Saúde Digital e ferramentas para agentes de IA.',
+    whoami: 'Marcus Querol Jr. · natural de Uruguaiana. Engenharia de Software na UNIPAMPA, Alegrete/RS. IA, psicologia, Saúde Digital e ferramentas para agentes de IA.',
     research: 'App SAE (SBSC 2026) · Recomendação em tempo real (ERBD 2026) · Engenharia de Software e Saúde Digital para pessoas idosas (Springer) · RPC Peixes e VER-SUS (SIEPE 2026) · relatos na II Mostra PET-Saúde Digital. Lista completa na seção Pesquisa.',
     ai: 'Orquestração entre Codex, Claude, Gemini e Antigravity. Contexto preservado, decisões registradas e continuidade entre ferramentas.',
   },

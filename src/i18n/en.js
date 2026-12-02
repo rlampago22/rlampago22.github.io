@@ -22,7 +22,7 @@ export default {
   intro: { label: 'Portfolio opening', tag: 'portfolio', command: "go to Marcus's portfolio", placeholder: 'Ask anything', modelTag: 'Portfolio', efforts: ['Normal', 'Max'], skip: 'Skip intro' },
   about: {
     fileName: 'about-me.md', label: 'THE HUMAN BEHIND THE CODE', title: 'Curiosity as\na starting point.', journeyLink: 'My journey',
-    file: 'Quick profile', photoAlt: 'Photo of Marcus Querol', subtitle: '20 years old · student, researcher and developer',
+    file: 'Quick profile', photoAlt: 'Photo of Marcus Querol', subtitle: 'Student, researcher and developer',
     graduation: 'Degree completed', graduationAria: 'Degree progress',
   },
   projects: {
@@ -132,7 +132,7 @@ export default {
     notFound: command => `Command not found: ${command}. Type help.`, local: 'local project, no public repository',
     names: { help: 'help', whoami: 'whoami', projects: 'projects', research: 'research', ai: 'ai', stack: 'stack', contact: 'contact', clear: 'clear' },
     help: names => `Commands: ${names.join(' · ')}`,
-    whoami: 'Marcus Querol Jr. · 20, from Uruguaiana, Brazil. Software Engineering at UNIPAMPA, Alegrete/RS. AI, psychology, Digital Health and tools for AI agents.',
+    whoami: 'Marcus Querol Jr. · from Uruguaiana, Brazil. Software Engineering at UNIPAMPA, Alegrete/RS. AI, psychology, Digital Health and tools for AI agents.',
     research: 'App SAE (SBSC 2026) · Real-time recommendation (ERBD 2026) · Software Engineering and Digital Health for older adults (Springer) · RPC Peixes and VER-SUS (SIEPE 2026) · reports at the 2nd PET-Saúde Digital Showcase. Full list in the Research section.',
     ai: 'Orchestration across Codex, Claude, Gemini and Antigravity. Preserved context, recorded decisions and continuity between tools.',
   },
@@ -146,7 +146,7 @@ export default {
   footer: { tagline: 'Ideas in motion.', top: 'Back to top' },
 
   content: {
-    aboutText: "I'm Marcus Querol, from Uruguaiana, Brazil. I'm 20 and halfway through a Software Engineering degree at UNIPAMPA (Federal University of Pampa), Alegrete campus. I already have experience in systems development, process automation and requirements engineering, in academic and outreach projects and with a real client. I'm interested in artificial intelligence and psychology, and I want to bring the two together in technology that helps people build better habits and use technology itself more mindfully. That's where I'm looking for my next opportunity.",
+    aboutText: "I'm Marcus Querol, from Uruguaiana, Brazil. I'm halfway through a Software Engineering degree at UNIPAMPA (Federal University of Pampa), Alegrete campus. I already have experience in systems development, process automation and requirements engineering, in academic and outreach projects and with a real client. I'm interested in artificial intelligence and psychology, and I want to bring the two together in technology that helps people build better habits and use technology itself more mindfully. That's where I'm looking for my next opportunity.",
     aboutFacts: {
       origem: { label: 'From', value: 'Uruguaiana, RS, Brazil · now in Alegrete' },
       curso: { label: 'Degree', value: 'Software Engineering · UNIPAMPA, Alegrete campus (evening)' },
@@ -173,6 +173,7 @@ export default {
         description: 'Condominium finances organised in a simple application.',
         detail: 'A system for the financial routine of a residential building, delivered to a real client (Edifício San Rafael, Nov–Dec 2025): fee splitting, payments, overdue tracking, cash flow, a filterable dashboard and report export to PDF and CSV. Requirements were gathered with the client.',
         flow: ['Entries', 'Cash flow', 'Reports'],
+        highlights: ['Real client', 'PDF and CSV reports'],
       },
       'life-os': {
         short: 'My day on a single dashboard.', label: 'PERSONAL DASHBOARD',
@@ -194,6 +195,7 @@ export default {
         description: 'Study app for a Brazilian public-service exam: 1,337 questions, a new plan every day and an explanation for every option.',
         detail: 'Study app for IFFar’s Administrative Assistant exam (Edital 406/2026, exam board Fundatec), built with AI-assisted programming. It organises the 55 topics of the exam notice, builds each day’s plan from the student’s energy and available time, and explains every option of its 1,337 questions, 633 of them from past official exams. It runs entirely in the browser, with no sign-up. A version with accounts and several exams is in development.',
         flow: ['Exam notice', 'Daily plan', 'Explained questions'],
+        highlights: ['Live', '1,337 questions', '633 from official exams'],
       },
       'seguranca-ia': {
         title: 'Security with AI',
@@ -202,6 +204,7 @@ export default {
         description: 'A skill that leads coding agents to protect an app as much as its risk requires, and an experiment on how the prompt changes an LLM’s vulnerability detection.',
         detail: 'Two fronts for the same question: can we trust AI with the security of our code? The first is contextual-security, a skill for coding agents based on the OWASP ASVS 5.0. It identifies the kind of app, picks a protection level (N1 to N3), applies only the rules that fit it and checks the result with a script before the agent says it is done. In tests with Antigravity, the generated apps went from 11 to 28 of the 28 security criteria evaluated. The second is a controlled experiment for the Software Verification and Validation course, carried out with Gabriel Martinez, Kaique Schio, Luan Martins, Pedro Ayres and Vinicius Gonçalves: GPT-4.1-mini analysed 120 Java cases from the OWASP Benchmark, five times each, with four prompting strategies. The model found almost every flaw but raised many false alarms. Chain-of-Thought had the best F1 (0.848) and was also the least stable across repeated runs. Code, prompts and responses are in the replication package archived on Zenodo.',
         flow: ['App profile', 'ASVS rules', 'Final check'],
+        highlights: ['11 → 28 of 28 criteria', 'F1 0.848 with CoT', 'Replicable · Zenodo'],
       },
       'usina-nuclear': {
         title: 'Nuclear Plant',

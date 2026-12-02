@@ -22,7 +22,7 @@ export default {
   intro: { label: 'Ouverture du portfolio', tag: 'portfolio', command: 'aller au portfolio de Marcus', placeholder: 'Posez une question', modelTag: 'Portfolio', efforts: ['Normal', 'Max'], skip: 'Passer l’intro' },
   about: {
     fileName: 'a-propos.md', label: 'L’HUMAIN DERRIÈRE LE CODE', title: 'La curiosité comme\npoint de départ.', journeyLink: 'Mon parcours',
-    file: 'Fiche rapide', photoAlt: 'Photo de Marcus Querol', subtitle: '20 ans · étudiant, chercheur et développeur',
+    file: 'Fiche rapide', photoAlt: 'Photo de Marcus Querol', subtitle: 'Étudiant, chercheur et développeur',
     graduation: 'Diplôme accompli', graduationAria: 'Progression du diplôme',
   },
   projects: {
@@ -132,7 +132,7 @@ export default {
     notFound: command => `Commande introuvable : ${command}. Tapez help.`, local: 'projet local, sans dépôt public',
     names: { help: 'help', whoami: 'whoami', projects: 'projets', research: 'recherche', ai: 'ia', stack: 'stack', contact: 'contact', clear: 'clear' },
     help: names => `Commandes : ${names.join(' · ')}`,
-    whoami: 'Marcus Querol Jr. · 20 ans, originaire d’Uruguaiana, Brésil. Génie logiciel à l’UNIPAMPA, Alegrete/RS. IA, psychologie, santé numérique et outils pour agents d’IA.',
+    whoami: 'Marcus Querol Jr. · originaire d’Uruguaiana, Brésil. Génie logiciel à l’UNIPAMPA, Alegrete/RS. IA, psychologie, santé numérique et outils pour agents d’IA.',
     research: 'App SAE (SBSC 2026) · Recommandation en temps réel (ERBD 2026) · Génie logiciel et santé numérique pour les personnes âgées (Springer) · RPC Peixes et VER-SUS (SIEPE 2026) · retours d’expérience à la 2e Mostra PET-Saúde Digital. Liste complète dans la section Recherche.',
     ai: 'Orchestration entre Codex, Claude, Gemini et Antigravity. Contexte préservé, décisions consignées et continuité entre les outils.',
   },
@@ -146,7 +146,7 @@ export default {
   footer: { tagline: 'Des idées en mouvement.', top: 'Retour en haut' },
 
   content: {
-    aboutText: "Je suis Marcus Querol, originaire d’Uruguaiana, au Brésil. J’ai 20 ans et je suis à la moitié d’une licence en génie logiciel à l’UNIPAMPA (Université fédérale du Pampa), campus d’Alegrete. J’ai déjà de l’expérience en développement de systèmes, en automatisation de processus et en ingénierie des exigences, dans des projets académiques, d’extension universitaire et avec un client réel. Je m’intéresse à l’intelligence artificielle et à la psychologie, et je veux les réunir dans une technologie qui aide à créer de meilleures habitudes et à utiliser la technologie elle-même avec plus de conscience. C’est dans ces domaines que je cherche ma prochaine opportunité.",
+    aboutText: "Je suis Marcus Querol, originaire d’Uruguaiana, au Brésil. Je suis à la moitié d’une licence en génie logiciel à l’UNIPAMPA (Université fédérale du Pampa), campus d’Alegrete. J’ai déjà de l’expérience en développement de systèmes, en automatisation de processus et en ingénierie des exigences, dans des projets académiques, d’extension universitaire et avec un client réel. Je m’intéresse à l’intelligence artificielle et à la psychologie, et je veux les réunir dans une technologie qui aide à créer de meilleures habitudes et à utiliser la technologie elle-même avec plus de conscience. C’est dans ces domaines que je cherche ma prochaine opportunité.",
     aboutFacts: {
       origem: { label: 'Origine', value: 'Uruguaiana, RS, Brésil · aujourd’hui à Alegrete' },
       curso: { label: 'Formation', value: 'Génie logiciel · UNIPAMPA, campus d’Alegrete (cours du soir)' },
@@ -173,6 +173,7 @@ export default {
         description: 'Les finances d’une copropriété organisées dans une application simple.',
         detail: 'Système pour la gestion financière courante d’un immeuble résidentiel, livré à un client réel (Edifício San Rafael, nov.–déc. 2025) : répartition des charges, paiements, suivi des impayés, trésorerie, tableau de bord filtrable et export de rapports en PDF et CSV. Les exigences ont été recueillies auprès du client.',
         flow: ['Écritures', 'Trésorerie', 'Rapports'],
+        highlights: ['Client réel', 'Rapports PDF et CSV'],
       },
       'life-os': {
         short: 'Ma journée sur un seul tableau de bord.', label: 'TABLEAU DE BORD PERSONNEL',
@@ -194,6 +195,7 @@ export default {
         description: 'Appli de révision pour un concours de la fonction publique brésilienne : 1 337 questions, un nouveau plan chaque jour et l’explication de chaque réponse.',
         detail: 'Appli de révision pour le concours d’Assistente em Administração de l’IFFar (Edital 406/2026, organisme Fundatec), développée avec de la programmation assistée par IA. Elle organise les 55 thèmes du programme, construit le plan de chaque jour selon l’énergie et le temps disponible, et explique chaque réponse de ses 1 337 questions, dont 633 issues d’anciens sujets officiels. Elle tourne entièrement dans le navigateur, sans inscription. Une version avec comptes et plusieurs concours est en cours de développement.',
         flow: ['Programme', 'Plan du jour', 'Questions expliquées'],
+        highlights: ['En ligne', '1 337 questions', '633 issues d’épreuves officielles'],
       },
       'seguranca-ia': {
         title: 'Sécurité avec l’IA',
@@ -202,6 +204,7 @@ export default {
         description: 'Une skill qui amène les agents de code à protéger une app selon son risque, et une expérience sur la façon dont le prompt change la détection de vulnérabilités par un LLM.',
         detail: 'Deux pistes pour une même question : peut-on faire confiance à l’IA pour la sécurité du code ? La première est contextual-security, une skill pour agents de code fondée sur l’OWASP ASVS 5.0. Elle identifie le type d’app, choisit le niveau de protection (N1 à N3), n’applique que les règles qui la concernent et vérifie le résultat avec un script avant que l’agent annonce avoir terminé. Lors des tests avec Antigravity, les apps générées sont passées de 11 à 28 des 28 critères de sécurité évalués. La seconde est une expérience contrôlée menée pour le cours de Vérification et Validation avec Gabriel Martinez, Kaique Schio, Luan Martins, Pedro Ayres et Vinicius Gonçalves : GPT-4.1-mini a analysé 120 cas Java de l’OWASP Benchmark, cinq fois chacun, avec quatre stratégies de prompt. Le modèle a trouvé presque toutes les failles, mais avec beaucoup de fausses alertes. Le Chain-of-Thought a obtenu le meilleur F1 (0,848) et a aussi été le moins stable d’une exécution à l’autre. Le code, les prompts et les réponses se trouvent dans le paquet de réplication archivé sur Zenodo.',
         flow: ['Profil de l’app', 'Règles de l’ASVS', 'Vérification finale'],
+        highlights: ['11 → 28 critères sur 28', 'F1 0,848 avec CoT', 'Reproductible · Zenodo'],
       },
       'usina-nuclear': {
         title: 'Centrale nucléaire',
