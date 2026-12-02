@@ -7,7 +7,7 @@ export default {
   },
   language: { button: 'Idioma', choose: 'Elegir idioma' },
   common: { skip: 'Saltar al contenido', brandHome: 'Marcus Querol, inicio', email: 'Correo', lattes: 'Currículum Lattes', mySocials: 'Mis redes' },
-  nav: { label: 'Principal', about: 'Sobre mí', projects: 'Proyectos', demo: 'Demo', journey: 'Trayectoria', interests: 'Intereses', research: 'Investigación', contact: 'Hablemos' },
+  nav: { label: 'Principal', about: 'Sobre mí', projects: 'Proyectos', demo: 'Demo', lab: 'Laboratorio', videos: 'Videos', journey: 'Trayectoria', interests: 'Intereses', research: 'Investigación', contact: 'Hablemos' },
   controls: { light: 'Usar tema claro', dark: 'Usar tema oscuro', play: 'Activar animaciones', pause: 'Pausar animaciones', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú' },
   hero: {
     greeting: 'HOLA, SOY MARCUS', availability: 'Abierto a proyectos y conexiones',
@@ -42,7 +42,7 @@ export default {
     launchTitle: ['Pequeños pasos.', 'Una rutina posible.'], launchText: 'Explora la app, haz un check-in y mira los gráficos con datos de ejemplo.',
     fileNotice: 'Para usar la demostración, abre el portafolio desde la vista previa local o desde un alojamiento web.', start: 'Probar la app', noAccount: 'Sin cuenta ni clave de API',
     frameTitle: 'Demostración interactiva de Subchefe con datos ficticios', ready: 'Demostración lista', loading: 'Abriendo demostración…',
-    footer: 'Interfaz de la app · datos ficticios', reset: 'Reiniciar demo', touch: 'Toca para explorar',
+    footer: 'Interfaz de la app · datos ficticios', reset: 'Reiniciar demo', touch: 'Toca para explorar', fullscreen: 'Abrir la demo en pantalla completa',
   },
   lab: {
     label: 'MI FORMA DE CONSTRUIR', title: ['Herramientas distintas.', 'El mismo contexto.'],

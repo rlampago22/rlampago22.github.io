@@ -7,7 +7,7 @@ export default {
   },
   language: { button: 'Language', choose: 'Choose language' },
   common: { skip: 'Skip to content', brandHome: 'Marcus Querol, home', email: 'Email', lattes: 'Lattes CV', mySocials: 'My profiles' },
-  nav: { label: 'Main', about: 'About', projects: 'Projects', demo: 'Demo', journey: 'Journey', interests: 'Interests', research: 'Research', contact: "Let's talk" },
+  nav: { label: 'Main', about: 'About', projects: 'Projects', demo: 'Demo', lab: 'Lab', videos: 'Videos', journey: 'Journey', interests: 'Interests', research: 'Research', contact: "Let's talk" },
   controls: { light: 'Use light theme', dark: 'Use dark theme', play: 'Turn animations on', pause: 'Pause animations', openMenu: 'Open menu', closeMenu: 'Close menu' },
   hero: {
     greeting: "HI, I'M MARCUS", availability: 'Open to projects and connections',
@@ -42,7 +42,7 @@ export default {
     launchTitle: ['Small steps.', 'A doable routine.'], launchText: 'Explore the app, do a check-in and see the charts with sample data.',
     fileNotice: 'To use the demo, open the portfolio from the local preview or a web host.', start: 'Try the app', noAccount: 'No account or API key needed',
     frameTitle: 'Interactive Subchefe demo with fictional data', ready: 'Demo ready', loading: 'Opening demo…',
-    footer: 'App interface · fictional data', reset: 'Restart demo', touch: 'Tap to explore',
+    footer: 'App interface · fictional data', reset: 'Restart demo', touch: 'Tap to explore', fullscreen: 'Open the demo full screen',
   },
   lab: {
     label: 'HOW I BUILD', title: ['Different tools.', 'Same context.'],

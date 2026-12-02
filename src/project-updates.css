@@ -33,3 +33,5 @@
 @media(max-width:600px){.project-highlights li{font-size:9.5px}}
 /* Featured papers stay open; the rest unfold right below them. */
 .paper-list--more{border-top:0;margin-top:0}
+/* Lab and videos join the header bar only when it has room; the mobile menu (≤600px) always lists them. */
+@media(min-width:601px) and (max-width:1180px){.navigation .nav-extra{display:none}}

@@ -7,7 +7,7 @@ export default {
   },
   language: { button: '语言', choose: '选择语言' },
   common: { skip: '跳到正文', brandHome: 'Marcus Querol，返回首页', email: '电子邮件', lattes: 'Lattes 简历', mySocials: '我的主页' },
-  nav: { label: '主导航', about: '关于', projects: '项目', demo: '演示', journey: '历程', interests: '兴趣', research: '研究', contact: '聊聊' },
+  nav: { label: '主导航', about: '关于', projects: '项目', demo: '演示', lab: '实验室', videos: '视频', journey: '历程', interests: '兴趣', research: '研究', contact: '聊聊' },
   controls: { light: '切换为浅色主题', dark: '切换为深色主题', play: '开启动画', pause: '暂停动画', openMenu: '打开菜单', closeMenu: '关闭菜单' },
   hero: {
     greeting: '你好，我是 MARCUS', availability: '欢迎项目合作与交流',
@@ -42,7 +42,7 @@ export default {
     launchTitle: ['小步前进，', '日常可行。'], launchText: '体验应用，完成一次打卡，并用示例数据查看图表。',
     fileNotice: '要使用演示，请通过本地预览或网站主机打开作品集。', start: '试用应用', noAccount: '无需账号或 API 密钥',
     frameTitle: '使用虚构数据的 Subchefe 交互演示', ready: '演示已就绪', loading: '正在打开演示…',
-    footer: '应用界面 · 虚构数据', reset: '重新开始演示', touch: '轻触探索',
+    footer: '应用界面 · 虚构数据', reset: '重新开始演示', touch: '轻触探索', fullscreen: '全屏打开演示',
   },
   lab: {
     label: '我如何构建', title: ['工具各不相同，', '上下文始终如一。'],

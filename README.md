@@ -22,7 +22,7 @@ O AprovaAI tem uma página própria de estudo de caso em `projetos/aprovaai/` (e
 - `src/App.jsx`: hero, fluxo demonstrativo de IA, apresentação, trajetória, terminal e contato.
 - `src/styles.css`: identidade visual e responsividade.
 - `src/components/`: componentes React Bits adaptados dos prompts fornecidos, com teclado e pausa controlada pelo site.
-- `public/assets/`: retrato otimizado em WebP, ícones SVG e `og.jpg`, a imagem que aparece quando o link é compartilhado. Ela sai de `scripts/og-card.html` com `node scripts/build-og-image.mjs` (Playwright; ver o comentário no script). As tags Open Graph e Twitter ficam no `index.html` e são estáticas, em português, porque os robôs de pré-visualização não rodam JavaScript.
+- `public/assets/`: retrato otimizado em WebP, ícones SVG e as imagens que aparecem quando um link é compartilhado: `og.jpg` (portfólio) e `og-aprovaai.jpg` (estudo de caso). Elas saem de `scripts/og-card.html` e `scripts/og-aprovaai.html` com `node scripts/build-og-image.mjs` (Playwright; ver o comentário no script). As tags Open Graph e Twitter ficam no `index.html` e no `projetos/aprovaai/index.html` e são estáticas, em português, porque os robôs de pré-visualização não rodam JavaScript.
 - `source-assets/marcus-3d.png`: retrato original em PNG (1,7 MB), fora de `public/` para não ir ao site; o site usa o WebP.
 - `src/components/InteractiveAvatar.*`: inclinação com suavização, reação ao clique/toque e pausa. Os olhos seguem o cursor: as íris são camadas separadas (`public/assets/eyes/`), recortadas no formato de cada olho e posicionadas sobre o retrato de 1254 px; o branco por baixo foi preenchido a partir da própria imagem. Se o retrato mudar, as camadas e as medidas em `EYES` precisam ser refeitas.
 - Logos de ChatGPT, Claude e Gemini no hero se afastam e crescem um pouco quando o cursor se aproxima (efeito em `src/App.jsx`).
@@ -30,12 +30,13 @@ O AprovaAI tem uma página própria de estudo de caso em `projetos/aprovaai/` (e
 - `src/components/Intro.*` e `src/components/PromptBar.*`: abertura com a PromptBar do React Bits, que digita “ir para o portfólio do Marcus”, envia e abre o site. Aparece uma vez por visita (sessionStorage) e pode ser pulada pelo botão, por Esc ou por um toque. A PromptBar ganhou só a opção `autoType` para a digitação automática.
 - `src/components/AboutIntro.*`: “Sobre mim” logo após o hero: título com o WarpText (efeito de vidro em WebGL), parágrafo que sobe palavra por palavra com o SplitText (GSAP) na primeira vez que aparece, e a ficha `sobre-mim.md` com a foto `public/assets/marcus-foto.jpg`. Texto e ficha ficam em `src/data.js` (`aboutText`, `aboutFacts`, `graduationProgress`).
 - `src/components/Journey.*`: trajetória com contexto e atuação no PET-Saúde e-Cidadania, no Apoio à Gestão Acadêmica e na graduação (`journey` em `src/data.js`).
+- Menu: Laboratório e Vídeos são links `nav-extra`, que aparecem na barra só acima de 1180 px (entre 601 e 1180 px não cabem) e sempre no menu do celular.
 - Atalhos para GitHub, Instagram, Lattes, ORCID, e-mail e WhatsApp ficam na base do hero (`socials` em `src/App.jsx`), além do contato no fim da página.
 - `src/components/Landings.*`: galeria com prints de duas demonstrações de landing pages feitas com IA: JAZEAN e Instituto Alegrete (`landings` em `src/data.js`, imagens em `public/assets/landings/`). Os sites originais ficam nas pastas de Marcus e não são publicados.
 - `src/components/Toolbox.*`: ferramentas por categoria e idiomas (`toolGroups` e `languages` em `src/data.js`).
 - Na Pesquisa, as publicações com `featured: true` em `papers` (SBSC, ERBD e Springer) ficam sempre visíveis; o botão “Ver todas” abre as demais.
 - `src/components/Interests.*`: seção “Fora do código” (psicologia, pesca, esportes e música), cada uma com um vídeo do avatar em `public/assets/hobbies/` (MP4 720p sem áudio + JPG do primeiro quadro). A música também mostra o player compacto do Spotify com a playlist Vibez diferente.
-- `src/components/SubchefeDemo.*`: apresentação do aplicativo e demonstração em um iframe em formato de celular.
+- `src/components/SubchefeDemo.*`: apresentação do aplicativo e demonstração em um iframe em formato de celular, com um link para abrir a demo sozinha numa aba (tela cheia no celular).
 - `public/demos/subchefe/`: interface web real do app, preparada a partir de uma cópia isolada, com registros fictícios em memória.
 - `scripts/build-subchefe-demo.mjs`: reconstrói a demo a partir de `C:/Users/Querol/Documents/App_regulação`. Execute `npm run demo:build` antes de `npm run export` quando o app original mudar.
 
@@ -56,7 +57,7 @@ Foram mantidos os contatos, repositórios, formação, vínculos e publicações
 1. Adicionar o link real do LinkedIn e um CV em PDF (botão no hero).
 2. Confirmar a coautoria no resumo sobre testagem rápida de ISTs da II Mostra PET-Saúde Digital antes de incluí-lo na Pesquisa.
 3. Adicionar capturas reais do LifeOS e da Usina Nuclear (os cards ainda mostram só a pasta); completar o DOI/link do capítulo Springer.
-4. Dar à página do AprovaAI (`projetos/aprovaai/index.html`) suas próprias tags Open Graph.
+4. Atualizar `qa/check.cjs`, que ainda espera sete projetos e nomes antigos.
 
 ## Referências e créditos
 

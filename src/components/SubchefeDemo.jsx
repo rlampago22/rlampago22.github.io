@@ -62,6 +62,7 @@ export default function SubchefeDemo() {
         {!started ? <div className="demo-launch"><span className="demo-app-icon">S<span>↗</span></span><h3>{s.launchTitle[0]}<br />{s.launchTitle[1]}</h3><p>{s.launchText}</p>{isLocalFile ? <p className="demo-file-notice">{s.fileNotice}</p> : <button className="button primary" onClick={() => setStarted(true)}><Play size={15} /> {s.start} <ArrowRight size={15} /></button>}<span className="demo-local-label"><ShieldCheck size={13} /> {s.noAccount}</span></div> : <><iframe ref={frameRef} key={generation} src={demoUrl} title={s.frameTitle} sandbox="allow-scripts allow-same-origin allow-modals" loading="lazy" /><span className={`demo-loading ${ready ? 'is-ready' : ''}`} role="status">{ready ? s.ready : s.loading}</span></>}
       </div><div className="demo-phone-bottom" /></div>
       <div className="demo-bottom-controls"><span>{s.footer}</span>{started ? <button onClick={reset}><RotateCcw size={13} /> {s.reset}</button> : <span><Smartphone size={13} /> {s.touch}</span>}</div>
+      {!isLocalFile && <a className="demo-fullscreen" href={demoUrl} target="_blank" rel="noreferrer">{s.fullscreen} <ArrowUpRight size={14} /></a>}
     </div>
   </section>;
 }

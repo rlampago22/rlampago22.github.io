@@ -82,7 +82,7 @@ export default function Reels({ asset, paused }) {
           return <div key={reel.id} className="reel-phone" style={{ '--o': offset, '--d': distance }} data-front={front || undefined} data-far={distance > 2 || undefined} aria-hidden={!front} onClick={front ? undefined : () => setActive(index)} title={front ? undefined : t.reels.choose(reel.title)}>
             <div className="reel-phone__screen">
               {front
-                ? <video ref={videoRef} key={reel.id} src={asset(`reels/${reel.id}.mp4`)} poster={asset(`reels/${reel.id}-poster.jpg`)} muted loop playsInline preload="metadata" aria-label={reel.title} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onClick={togglePlay} />
+                ? <video ref={videoRef} key={reel.id} src={asset(`reels/${reel.id}.mp4`)} poster={asset(`reels/${reel.id}-poster.jpg`)} muted loop playsInline preload={visible ? 'metadata' : 'none'} aria-label={reel.title} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onClick={togglePlay} />
                 : <img src={asset(`reels/${reel.id}-poster.jpg`)} alt="" loading="lazy" draggable="false" />}
             </div>
           </div>;

@@ -5,3 +5,6 @@
 @media(max-width:370px){.demo-phone{padding:6px;border-radius:31px}.demo-phone-screen{height:550px;border-radius:22px}.demo-launch{padding-inline:20px;padding-top:47px}.demo-launch h3{font-size:25px}.demo-screen-tabs button{padding:8px 13px}.demo-bottom-controls{font-size:7px;gap:5px}.demo-bottom-controls button{font-size:9px}}
 .subchefe-section{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.subchefe-copy,.subchefe-demo-area{min-width:0}.subchefe-demo-area{width:min(400px,100%)}
 @media(max-width:750px){.subchefe-section{grid-template-columns:minmax(0,1fr)}}
+/* The demo on its own tab, at the phone's real size: easier to use on a phone than the scaled frame. */
+.demo-fullscreen{display:flex;width:max-content;align-items:center;gap:6px;margin:14px auto 0;font:600 12px var(--body,inherit);color:#4f6b4a;border-bottom:1px solid #4f6b4a55;padding-bottom:2px}.demo-fullscreen:hover{color:#2f4a2b;border-color:currentColor}
+:root[data-theme="dark"] .demo-fullscreen{color:#a9c4a2;border-color:#a9c4a255}
