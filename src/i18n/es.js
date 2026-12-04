@@ -185,6 +185,16 @@ export default {
         highlights: ['24 h en la nube', 'Resumen por la mañana, revisión por la noche'],
         shotCaptions: ['Pantalla Hoy: plazos atrasados, semana del semestre y agenda del día', 'Plazos de Moodle divididos en pasos, plan de estudio y correos resumidos', 'Retrospectiva semanal escrita por el agente: lo que salió bien, cuellos de botella y foco de la próxima semana'],
       },
+      'vv-vulnerabilidades': {
+        title: 'Prompting y vulnerabilidades',
+        short: 'Cuánto cambia el prompt lo que un LLM ve en el código.',
+        label: 'ARTÍCULO · V&V',
+        description: 'Artículo de la asignatura de Verificación y Validación: un experimento controlado sobre cómo la estrategia de prompting cambia la detección de vulnerabilidades de un LLM. La figura muestra el detrás de escena, del banco de casos a las tablas del artículo.',
+        detail: 'Experimento controlado hecho en la asignatura de Verificación y Validación con Gabriel Martinez, Kaique Schio, Luan Martins, Pedro Ayres y Vinicius Gonçalves. GPT-4.1-mini, en una versión congelada en Azure OpenAI, analizó 120 casos en Java del OWASP Benchmark (60 vulnerables y 60 no, de 4 CWE), cinco veces cada uno, en cuatro condiciones: zero-shot, Chain-of-Thought, análisis de flujo de datos y flujo de datos con una skill de revisión de seguridad en Java, en total 2.400 llamadas. El modelo encontró casi todas las fallas, pero generó muchas falsas alarmas. Chain-of-Thought obtuvo el mejor F1 (0,848) y también fue el menos estable entre repeticiones. El protocolo quedó marcado en Git antes de la recolección, y renombrar los identificadores del código no cambió los aciertos (33 de 40 antes y después). El código, los prompts, los casos anonimizados y las respuestas brutas están en el paquete de replicación archivado en Zenodo.',
+        flow: ['120 casos en Java', '4 estrategias de prompt', 'F1 y estabilidad'],
+        highlights: ['F1 0,848 con CoT', '2.400 llamadas', 'Replicable · Zenodo'],
+        imageAlt: 'Detrás del experimento: banco de casos del OWASP Benchmark, sorteo y anonimización, armado de las preguntas y 2.400 llamadas a GPT-4.1-mini en Azure OpenAI, luego lectura del veredicto, análisis estadístico y tablas del artículo',
+      },
       'rpc-peixes': {
         short: 'De los datos a la curva.', label: 'SOFTWARE CIENTÍFICO',
         description: 'Análisis de la relación longitud–peso de peces, de las medidas de campo a la curva ajustada, en un único flujo que corre en la computadora del investigador. El gráfico es el análisis real del sábalo (curimbatá) de la Presa Sanchurí, publicado en las actas del 18.º SIEPE.',
@@ -201,14 +211,14 @@ export default {
         flow: ['Convocatoria', 'Plan del día', 'Preguntas explicadas'],
         highlights: ['En línea', '1.337 preguntas', '633 de exámenes oficiales'],
       },
-      'seguranca-ia': {
-        title: 'Seguridad con IA',
+      'seguranca-contextual': {
+        title: 'Seguridad contextual',
         short: 'Código generado por IA, protegido según el riesgo.',
-        label: 'INVESTIGACIÓN · SEGURIDAD',
-        description: 'Una skill que lleva a los agentes de código a proteger la app según su riesgo y un experimento sobre cómo el prompt cambia la detección de vulnerabilidades de un LLM.',
-        detail: 'Dos frentes para la misma pregunta: ¿se puede confiar en la IA cuando se trata de la seguridad del código? La primera es contextual-security, una skill para agentes de código basada en el OWASP ASVS 5.0. Identifica el tipo de app, elige el nivel de protección (N1 a N3), aplica solo las reglas que le corresponden y comprueba el resultado con un script antes de que el agente diga que terminó. En las pruebas con Antigravity, las apps generadas pasaron de 11 a 28 de los 28 criterios de seguridad evaluados. La segunda es un experimento controlado de la asignatura de Verificación y Validación, hecho con Gabriel Martinez, Kaique Schio, Luan Martins, Pedro Ayres y Vinicius Gonçalves: GPT-4.1-mini analizó 120 casos en Java del OWASP Benchmark, cinco veces cada uno, con cuatro estrategias de prompt. El modelo encontró casi todas las fallas, pero generó muchas falsas alarmas. Chain-of-Thought obtuvo el mejor F1 (0,848) y también fue el menos estable entre repeticiones. El código, los prompts y las respuestas están en el paquete de replicación archivado en Zenodo.',
+        label: 'SKILL · SEGURIDAD',
+        description: 'Una skill que lleva a los agentes de código a proteger la app según su riesgo, basada en el OWASP ASVS 5.0.',
+        detail: 'Las apps hechas con vibe coding suelen funcionar, pero también suelen salir con vulnerabilidades, casi siempre por requisitos de seguridad que nadie pidió: autorización en el servidor, consultas parametrizadas, secretos fuera del código. contextual-security es una skill para agentes de código (Claude Code, Antigravity, Codex y otros) basada en el OWASP ASVS 5.0. Identifica el tipo de app, elige el nivel de protección (N1 a N3), carga solo las reglas de los recursos que la app tiene y, antes de que el agente diga que terminó, comprueba el resultado con un script que busca secretos en el código, modo debug, SQL armado con texto y dependencias sin versión fijada. En el alcance actual (web, API y base de datos), las reglas cubren los 227 requisitos aplicables del ASVS. En las pruebas con Antigravity, las apps generadas pasaron de 11 a 28 de los 28 criterios de seguridad evaluados. Versión 0.3, prototipo de investigación en evaluación.',
         flow: ['Perfil de la app', 'Reglas del ASVS', 'Comprobación final'],
-        highlights: ['11 → 28 de 28 criterios', 'F1 0,848 con CoT', 'Replicable · Zenodo'],
+        highlights: ['11 → 28 de 28 criterios', 'Niveles N1 a N3'],
       },
       'usina-nuclear': {
         title: 'Central Nuclear',

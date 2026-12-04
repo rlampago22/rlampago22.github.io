@@ -184,6 +184,16 @@ export default {
         highlights: ['云端 24 小时运行', '早间简报，晚间复盘'],
         shotCaptions: ['“今天”页面：逾期任务、学期周数和当天日程', '拆分成步骤的 Moodle 截止任务、学习计划和邮件摘要', '智能体撰写的每周回顾：做得好的地方、瓶颈和下周重点'],
       },
+      'vv-vulnerabilidades': {
+        title: '提示词与漏洞检测',
+        short: '提示词在多大程度上改变 LLM 在代码中看到的东西。',
+        label: '论文 · V&V',
+        description: '软件验证与确认课程的论文：一项关于提示策略如何影响 LLM 漏洞检测的对照实验。旁边的图展示了实验的幕后流程，从案例库到论文中的表格。',
+        detail: '这项对照实验是在软件验证与确认课程中，与 Gabriel Martinez、Kaique Schio、Luan Martins、Pedro Ayres 和 Vinicius Gonçalves 合作完成的。在 Azure OpenAI 上固定版本的 GPT-4.1-mini 分析了 OWASP Benchmark 中的 120 个 Java 案例（4 类 CWE，60 个有漏洞、60 个没有），每个案例分析五次，共四种条件：零样本、思维链（Chain-of-Thought）、数据流分析，以及数据流加一个 Java 安全审查 skill，总计 2400 次调用。模型几乎发现了所有漏洞，但误报很多。思维链的 F1 最高（0.848），但在重复运行中也最不稳定。实验方案在数据收集之前就已在 Git 中标记，重命名代码中的标识符也没有改变结果（前后都是 40 个中答对 33 个）。代码、提示词、匿名化案例和原始回答都收录在 Zenodo 存档的复现包中。',
+        flow: ['120 个 Java 案例', '4 种提示策略', 'F1 与稳定性'],
+        highlights: ['CoT 的 F1 为 0.848', '2400 次调用', '可复现 · Zenodo'],
+        imageAlt: '实验幕后：OWASP Benchmark 案例库、抽样与匿名化、组装问题并向 Azure OpenAI 上的 GPT-4.1-mini 发出 2400 次调用，随后解析结论、统计分析并生成论文表格',
+      },
       'rpc-peixes': {
         short: '从数据到曲线。', label: '科研软件',
         description: '鱼类体长–体重关系分析：从野外测量到拟合曲线，整个流程都在研究者自己的电脑上完成。图表是对 Sanchurí 水坝 curimbatá 鱼（Prochilodus lineatus）的真实分析，已发表于第 18 届 SIEPE 论文集。',
@@ -200,14 +210,14 @@ export default {
         flow: ['考纲', '每日计划', '题目解析'],
         highlights: ['已上线', '1,337 道题', '633 道真题'],
       },
-      'seguranca-ia': {
-        title: 'AI 与安全',
+      'seguranca-contextual': {
+        title: '情境化安全',
         short: 'AI 生成的代码，按风险程度加以防护。',
-        label: '研究 · 安全',
-        description: '一个让编程智能体按风险程度保护应用的 skill，以及一项关于提示词如何影响 LLM 漏洞检测的实验。',
-        detail: '围绕同一个问题的两项工作：在代码安全上，我们能信任 AI 吗？第一项是 contextual-security，一个基于 OWASP ASVS 5.0 的编程智能体 skill。它会识别应用类型，选择防护级别（N1 到 N3），只应用与之相关的规则，并在智能体宣布完成之前用脚本检查结果。在 Antigravity 上的测试中，生成的应用在 28 项安全标准中的达标数从 11 项提高到 28 项。第二项是软件验证与确认课程中的一项对照实验，与 Gabriel Martinez、Kaique Schio、Luan Martins、Pedro Ayres 和 Vinicius Gonçalves 合作完成：GPT-4.1-mini 使用四种提示策略，对 OWASP Benchmark 中的 120 个 Java 案例各分析五次。模型几乎发现了所有漏洞，但误报很多。思维链（Chain-of-Thought）的 F1 最高（0.848），但在重复运行中也最不稳定。代码、提示词和模型回答都收录在 Zenodo 存档的复现包中。',
+        label: 'SKILL · 安全',
+        description: '一个让编程智能体按风险程度保护应用的 skill，基于 OWASP ASVS 5.0。',
+        detail: '用 vibe coding 做出来的应用通常能用，但也常常带着漏洞上线，原因几乎都是没人提出的安全需求：服务端授权、参数化查询、把密钥放在代码之外。contextual-security 是一个基于 OWASP ASVS 5.0 的编程智能体 skill（适用于 Claude Code、Antigravity、Codex 等）。它会识别应用类型，选择防护级别（N1 到 N3），只加载应用实际具备的功能所对应的规则，并在智能体宣布完成之前用脚本检查结果：查找代码中的密钥、调试模式、用字符串拼接的 SQL 以及未锁定版本的依赖。在当前范围（Web、API 和数据库）内，这些规则覆盖了 ASVS 中 227 项适用要求。在 Antigravity 上的测试中，生成的应用在 28 项安全标准中的达标数从 11 项提高到 28 项。当前为 0.3 版，是仍在评估中的研究原型。',
         flow: ['应用画像', 'ASVS 规则', '最终检查'],
-        highlights: ['安全标准 11 → 28 / 28', 'CoT 的 F1 为 0.848', '可复现 · Zenodo'],
+        highlights: ['安全标准 11 → 28 / 28', '防护级别 N1 到 N3'],
       },
       'usina-nuclear': {
         title: '核电站监控',
