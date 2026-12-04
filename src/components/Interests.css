@@ -121,12 +121,14 @@ html[data-motion='paused'] .interest-stage {
   background: var(--wine);
 }
 
+/* Full panel width and taller than Spotify's default 352px, so the track list shows about six songs instead of three. */
 .interest-spotify {
   display: block;
+  width: 100%;
+  height: 480px;
   border: 0;
   border-radius: 14px;
   margin-top: 20px;
-  max-width: 760px;
 }
 
 .interest-copy h3 {
@@ -203,6 +205,10 @@ html[data-motion='paused'] .interest-stage {
 
   .interest-copy h3 {
     font-size: 21px;
+  }
+
+  .interest-spotify {
+    height: 420px;
   }
 
   .interest-copy p {
