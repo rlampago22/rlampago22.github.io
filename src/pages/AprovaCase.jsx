@@ -4,7 +4,7 @@ import LanguageSwitcher from '../components/LanguageSwitcher';
 import { useI18n } from '../i18n';
 import './AprovaCase.css';
 
-const LIVE = 'https://rlampago22.github.io/aprovaai/';
+const LIVE = 'https://marcusquerol.dev/aprovaai/';
 const REPO = 'https://github.com/rlampago22/aprovaai';
 const SCREENS = ['hoje', 'praticar', 'edital', 'topico', 'simulado', 'cronograma'];
 const STACK = ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vitest', 'GitHub Pages'];

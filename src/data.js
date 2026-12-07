@@ -18,7 +18,7 @@ export const projects = [
     detail: 'App de estudos para o concurso de Assistente em Administração do IFFar (Edital 406/2026, banca Fundatec), desenvolvido com programação assistida por IA. Organiza os 55 tópicos do edital, monta o roteiro de cada dia a partir da energia e do tempo disponível e explica cada alternativa das 1.337 questões, 633 delas de provas oficiais. Roda inteiro no navegador, sem cadastro. Uma versão com contas e vários editais está em desenvolvimento.',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vitest'], flow: ['Edital', 'Roteiro do dia', 'Questões explicadas'],
     highlights: ['No ar', '1.337 questões', '633 de provas oficiais'],
-    page: 'projetos/aprovaai/', live: 'https://rlampago22.github.io/aprovaai/',
+    page: 'projetos/aprovaai/', live: 'https://marcusquerol.dev/aprovaai/',
     repositories: [{ name: 'aprovaai', url: 'https://github.com/rlampago22/aprovaai' }],
   },
   {

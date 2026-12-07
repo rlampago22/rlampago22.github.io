@@ -12,7 +12,7 @@ O AprovaAI tem uma página própria de estudo de caso em `projetos/aprovaai/` (e
 - Para desenvolver: `npm install` e `npm run dev`.
 - Para gerar a versão de produção e o HTML único: `npm run export`.
 - Para experimentar o Subchefe, abra o portfólio por HTTP (`npm run dev` ou hospedagem estática). O HTML aberto diretamente como arquivo mostra as demais animações e informa como acessar a demo. A pasta `exports/demos` acompanha o HTML exportado; o pacote completo para hospedagem contém o site e a demo.
-- Publicação: o site fica em `https://rlampago22.github.io`. Para atualizar, rode `npm run deploy`: o script faz o build e envia a pasta `dist` para a branch `gh-pages`, que o GitHub Pages serve. Faça também o push da `main` para manter o código-fonte em dia. O repositório precisa se chamar `rlampago22.github.io`, porque a demo do Subchefe usa caminhos a partir da raiz do domínio.
+- Publicação: o site fica em `https://marcusquerol.dev` (domínio próprio; o arquivo `public/CNAME` vai junto em cada deploy, e `rlampago22.github.io` redireciona para ele). Para atualizar, rode `npm run deploy`: o script faz o build e envia a pasta `dist` para a branch `gh-pages`, que o GitHub Pages serve. Faça também o push da `main` para manter o código-fonte em dia. O repositório precisa se chamar `rlampago22.github.io`, porque a demo do Subchefe usa caminhos a partir da raiz do domínio.
 
 ## Conteúdo e edição
 
