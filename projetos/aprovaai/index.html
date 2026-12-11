@@ -38,6 +38,14 @@
     <title>AprovaAI — estudo de caso · Marcus Querol</title>
     <!-- Render-blocking (head only): the page shows its first frame with React already rendered, which the page-to-page view transition needs. -->
     <script type="module" src="/src/pages/aprovaai-main.jsx" blocking="render"></script>
+    <!-- GoatCounter, same setup as the portfolio (see index.html). -->
+    <script>
+      window.goatcounter = { path: function (path) {
+        var ref = new URLSearchParams(location.search).get('ref');
+        return ref ? '/ref/' + ref.toLowerCase().replace(/[^a-z0-9-]/g, '') : path;
+      } };
+    </script>
+    <script data-goatcounter="https://marcusquerol.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </head>
   <body>
     <div id="root"></div>

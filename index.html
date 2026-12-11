@@ -42,6 +42,15 @@
     <title>Marcus Querol — Código, pesquisa & possibilidades</title>
     <!-- Render-blocking (head only): the page shows its first frame with React already rendered, which the page-to-page view transition needs. -->
     <script type="module" src="/src/main.jsx" blocking="render"></script>
+    <!-- GoatCounter (cookieless visit counter). A link with ?ref=company counts as the page /ref/company,
+         so each cold email shows up on its own line in the dashboard. Local previews are not counted. -->
+    <script>
+      window.goatcounter = { path: function (path) {
+        var ref = new URLSearchParams(location.search).get('ref');
+        return ref ? '/ref/' + ref.toLowerCase().replace(/[^a-z0-9-]/g, '') : path;
+      } };
+    </script>
+    <script data-goatcounter="https://marcusquerol.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </head>
   <body>
     <div id="root"></div>
