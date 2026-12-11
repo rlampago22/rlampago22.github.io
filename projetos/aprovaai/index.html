@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5f7" />
+    <meta name="description" content="Como construí o AprovaAI, app de estudos para concurso com 1.337 questões, roteiro diário automático e explicação de cada alternativa." />
+    <!-- Link previews; static because crawlers do not run JavaScript. The image comes from scripts/og-aprovaai.html. -->
+    <link rel="canonical" href="https://marcusquerol.dev/projetos/aprovaai/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Marcus Querol" />
+    <meta property="og:url" content="https://marcusquerol.dev/projetos/aprovaai/" />
+    <meta property="og:title" content="AprovaAI — estudo de caso · Marcus Querol" />
+    <meta property="og:description" content="Como construí o AprovaAI, app de estudos para concurso com 1.337 questões, roteiro diário automático e explicação de cada alternativa." />
+    <meta property="og:image" content="https://marcusquerol.dev/assets/og-aprovaai.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AprovaAI: telas do app de estudos para concurso" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AprovaAI — estudo de caso · Marcus Querol" />
+    <meta name="twitter:description" content="Como construí o AprovaAI, app de estudos para concurso com 1.337 questões, roteiro diário automático e explicação de cada alternativa." />
+    <meta name="twitter:image" content="https://marcusquerol.dev/assets/og-aprovaai.jpg" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      // Same theme as the portfolio, applied before the first paint.
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem('portfolio-theme'); } catch (error) {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141216' : '#f6f5f7';
+      })();
+    </script>
+    <title>AprovaAI — estudo de caso · Marcus Querol</title>
+    <!-- Render-blocking (head only): the page shows its first frame with React already rendered, which the page-to-page view transition needs. -->
+    <!-- GoatCounter, same setup as the portfolio (see index.html). -->
+    <script>
+      window.goatcounter = { path: function (path) {
+        var ref = new URLSearchParams(location.search).get('ref');
+        return ref ? '/ref/' + ref.toLowerCase().replace(/[^a-z0-9-]/g, '') : path;
+      } };
+    </script>
+    <script data-goatcounter="https://marcusquerol.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin blocking="render" src="../../assets/aprovaai-nwiJ7NK3.js"></script>
+    <link rel="modulepreload" crossorigin href="../../assets/theme-CHOpMAPd.js">
+    <link rel="stylesheet" crossorigin href="../../assets/theme-B_t-h6Es.css">
+    <link rel="stylesheet" crossorigin href="../../assets/aprovaai-DKhc3dfS.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
