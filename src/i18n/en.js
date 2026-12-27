@@ -260,7 +260,7 @@ export default {
         work: 'At the Software Engineering coordination, I built a Python and Playwright automation that accesses the GURI system, downloads the course syllabi and organises them in Google Drive. I also practise Git, testing, requirements and autonomous agents with Agno.',
       },
       graduacao: {
-        date: '2025 — 2028 · EXPECTED', role: 'Undergraduate', title: 'Software Engineering', org: 'Federal University of Pampa · Alegrete campus',
+        date: '2024 — 2028 · EXPECTED', role: 'Undergraduate', title: 'Software Engineering', org: 'Federal University of Pampa · Alegrete campus',
         course: "A bachelor's degree covering the whole software life cycle: requirements, architecture, construction, testing, quality and project management. I'm halfway through and bring what I learn in research and scholarships into the classroom, and vice versa.",
         extra: 'ICT Residency 16 (BRISA, SOFTEX, MCTI and UNIPAMPA, 180 h, 2025), VER-SUS (84 h, 2026), AI and Tools and Git in VS Code (UNIPAMPA, 2026) and Python 3 (Curso em Vídeo).',
         tags: ['Requirements', 'Architecture', 'Testing', 'Project management'],

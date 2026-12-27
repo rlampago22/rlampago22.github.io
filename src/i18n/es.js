@@ -261,7 +261,7 @@ export default {
         work: 'En la coordinación de Ingeniería de Software, construí una automatización en Python y Playwright que accede al sistema GURI, descarga los programas de las asignaturas y los organiza en Google Drive. También practico Git, pruebas, requisitos y agentes autónomos con Agno.',
       },
       graduacao: {
-        date: '2025 — 2028 · PREVISTO', role: 'Estudiante de grado', title: 'Ingeniería de Software', org: 'Universidad Federal del Pampa · campus Alegrete',
+        date: '2024 — 2028 · PREVISTO', role: 'Estudiante de grado', title: 'Ingeniería de Software', org: 'Universidad Federal del Pampa · campus Alegrete',
         course: 'Una carrera de grado que cubre todo el ciclo de vida del software: requisitos, arquitectura, construcción, pruebas, calidad y gestión de proyectos. Estoy a mitad de camino y llevo al aula lo que aprendo en la investigación y las becas, y viceversa.',
         extra: 'Residencia en TIC 16 (BRISA, SOFTEX, MCTI y UNIPAMPA, 180 h, 2025), VER-SUS (84 h, 2026), IA y Herramientas y Git en VS Code (UNIPAMPA, 2026) y Python 3 (Curso em Vídeo).',
         tags: ['Requisitos', 'Arquitectura', 'Pruebas', 'Gestión de proyectos'],

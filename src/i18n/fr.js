@@ -260,7 +260,7 @@ export default {
         work: 'À la coordination de génie logiciel, j’ai créé une automatisation en Python et Playwright qui accède au système GURI, télécharge les programmes de cours et les range dans Google Drive. Je pratique aussi Git, les tests, les exigences et les agents autonomes avec Agno.',
       },
       graduacao: {
-        date: '2025 — 2028 · PRÉVU', role: 'Étudiant en licence', title: 'Génie logiciel', org: 'Université fédérale du Pampa · campus d’Alegrete',
+        date: '2024 — 2028 · PRÉVU', role: 'Étudiant en licence', title: 'Génie logiciel', org: 'Université fédérale du Pampa · campus d’Alegrete',
         course: "Une licence qui couvre tout le cycle de vie du logiciel : exigences, architecture, construction, tests, qualité et gestion de projet. Je suis à la moitié du cursus et j’apporte en cours ce que j’apprends dans la recherche et les bourses, et inversement.",
         extra: 'Résidence TIC 16 (BRISA, SOFTEX, MCTI et UNIPAMPA, 180 h, 2025), VER-SUS (84 h, 2026), IA et outils et Git dans VS Code (UNIPAMPA, 2026) et Python 3 (Curso em Vídeo).',
         tags: ['Exigences', 'Architecture', 'Tests', 'Gestion de projet'],

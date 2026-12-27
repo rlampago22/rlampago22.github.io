@@ -165,7 +165,7 @@ export const journey = [
     tags: ['Python', 'Playwright', 'Google Drive API', 'Agno'],
   },
   {
-    id: 'graduacao', date: '2025 — 2028 · PREVISÃO', role: 'Graduação',
+    id: 'graduacao', date: '2024 — 2028 · PREVISÃO', role: 'Graduação',
     title: 'Engenharia de Software', org: 'Universidade Federal do Pampa · Campus Alegrete',
     course: 'Bacharelado que forma para todo o ciclo de vida do software: requisitos, arquitetura, construção, testes, qualidade e gestão de projetos. Estou na metade do curso e levo para a sala o que aprendo na pesquisa e nas bolsas, e vice-versa.',
     progress: graduationProgress,

@@ -260,7 +260,7 @@ export default {
         work: '在软件工程专业协调处，我用 Python 和 Playwright 开发了自动化程序：访问 GURI 系统，下载课程大纲并整理到 Google Drive。我还在实践 Git、测试、需求，以及基于 Agno 的自主智能体。',
       },
       graduacao: {
-        date: '2025 — 2028 · 预计', role: '本科生', title: '软件工程', org: '巴西潘帕联邦大学 · Alegrete 校区',
+        date: '2024 — 2028 · 预计', role: '本科生', title: '软件工程', org: '巴西潘帕联邦大学 · Alegrete 校区',
         course: '涵盖软件完整生命周期的学士学位：需求、架构、构建、测试、质量和项目管理。我已完成约一半，把在研究和奖学金中学到的带进课堂，也把课堂所学带回实践。',
         extra: 'ICT 驻留计划第 16 期（BRISA、SOFTEX、MCTI 与 UNIPAMPA，180 小时，2025）、VER-SUS（84 小时，2026）、“AI 与工具”以及“VS Code 中的 Git”（UNIPAMPA，2026），以及 Python 3（Curso em Vídeo）。',
         tags: ['需求', '架构', '测试', '项目管理'],
